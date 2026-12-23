@@ -190,7 +190,7 @@ small{display:block;margin-top:6px;font-size:.95rem}
 
 .real{margin-top:44px}.ticks{list-style:square;padding-left:1.2em;margin-top:12px}.ticks li{margin-top:8px;max-width:48ch}
 #sign-box .acts{margin-top:18px}#verify p,#email-form,#code-row{margin-top:18px}.btn.wide{width:100%;justify-content:center}
-#email-form label{display:block}.copyrow input{margin:0!important}#captcha:not(:empty){margin-top:14px}
+#email-form label{display:block}.copyrow input{margin:0!important}#google-official{min-height:44px}
 #withdraw-sure{margin-top:14px;font-weight:600}#sign>p{margin-top:18px}
 dialog{width:min(640px,100% - 24px);max-height:calc(100dvh - 24px);padding:26px clamp(18px,4vw,40px) 34px;border:0;background:var(--sun);color:var(--ink);overscroll-behavior:contain}
 dialog::backdrop{background:#170b14d9}.dh{font:850 1.9rem Anybody,sans-serif;margin-bottom:18px}

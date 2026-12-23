@@ -140,7 +140,8 @@ score(signing.needSignature);
 const sample = $('#sample');
 sample.hidden = api.live;
 sample.onclick = () => { api.showSample(!api.isSample()); sample.textContent = api.isSample() ? 'Hide sample data' : 'Show sample data'; };
-api.start().catch(err => { $('#form-msg').textContent = `Sign-in isn’t working right now: ${err.message}.`; }).then(() => api.refresh()).catch(() => {});
+api.start().catch(err => { $('#form-msg').textContent = `Sign-in isn’t working right now: ${err.message}.`; });
+api.refresh().catch(() => {});
 
 // Feathers fan out from the centre, long to short
 $('#wings').innerHTML = [1, -1].map(side => `<g transform="scale(${side} 1)">` + Array.from({ length: 13 }, (_, i) =>

@@ -223,11 +223,11 @@
         <p><button type="button" class="btn wide" id="google">Continue with Google</button></p>
         <div id="email-way">
           <form id="email-form"><label for="email">Or get a code by email</label>
-            <div class="copyrow"><input id="email" type="email" autocomplete="email" maxlength="254" required><button class="btn" id="send-code">Send code</button></div>
-            <div id="captcha"></div></form>
+            <div class="copyrow"><input id="email" type="email" autocomplete="email" maxlength="254" required><button class="btn" id="send-code">Send code</button></div></form>
           <form id="code-form"><div id="code-row" hidden><label for="code">Code from the email</label>
             <div class="copyrow"><input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,12}" required><button class="btn" id="check-code">Confirm</button></div></div></form>
         </div>
+        <p id="not-open" hidden>Signing isn’t open yet. Please come back soon.</p>
         <p id="verify-msg" class="msg" role="status"></p>
         <p><button type="button" class="link" id="back">Back</button></p>
       </div>
