@@ -4,7 +4,7 @@ on:
     branches: [master]
     paths: [site/**, scripts/refresh_data.py, .github/workflows/pages.yml]
   schedule:
-    - cron: '17 11 * * *' # daily, so the US debt figure and Congress list stay current
+    - cron: '17 11 * * *' # daily, so debt figures and officials stay current
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,7 +20,7 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
-      - run: pip install pyyaml && python scripts/refresh_data.py
+      - run: pip install pyyaml pycountry && python scripts/refresh_data.py
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

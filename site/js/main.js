@@ -130,6 +130,8 @@ listeners.push(growth(current), calculator(current));
 showReset(current);
 const load = (file, empty) => fetch('data/' + file).then(r => r.ok ? r.json() : empty).catch(() => empty);
 const [officials, population] = await Promise.all([load('officials.json', { updated: '', source: '', nations: {} }), load('population.json', {})]);
+// Leave out anyone whose fixed term has ended, until the file is updated
+for (const code in officials.nations) officials.nations[code] = officials.nations[code].filter(o => !o.until || o.until >= new Date().toISOString().slice(0, 10));
 $('#officials-source').textContent = officials.source;
 const signing = petition(home.code);
 const writeTo = letter(officials);

@@ -35,7 +35,7 @@ export function progress(first, officials, population, writeTo) {
       const b = el('button', 'Write to them', 'link'); b.type = 'button'; b.onclick = () => writeTo(code, i);
       li.append(text, b); return li;
     }));
-    $('#can-note').textContent = list.length ? `Names checked ${new Date(officials.updated + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}.` : 'We don’t have this nation’s officials listed yet. You can still write to one below.';
+    $('#can-note').textContent = list.length ? `Every name checked since ${new Date(list.map(o => o.checked).sort()[0] + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}.` : 'We don’t have this nation’s officials listed yet. You can still write to one below.';
   }
 
   api.onPublic(d => {

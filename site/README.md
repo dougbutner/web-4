@@ -33,7 +33,9 @@ Someone who says they're an official is counted as a citizen until you check the
 |---|---|
 | `data/us-debt.json` | US debt, from the Treasury |
 | `data/congress.json` | Members of the US Congress and their contact pages |
-| `data/officials.json` | Heads of state and government and finance ministers for the nations on the page |
+| `data/officials.json` | Heads of state and government, from Wikidata, and finance ministers, by hand |
 | `data/population.json` | Populations, used for the signature targets |
+
+The script replaces a head of state or government only when Wikidata shows someone who recently took office. It prints `check by hand` for anything it isn't sure about, and those lines appear in the publish log. Finance ministers have no reliable open source, so check them by hand every couple of months.
 
 Country debt is in `js/countries.js` and the world total is in `index.html` and `js/main.js`; update those by hand. Points are in `js/config.js` and `backend/supabase.sql`, which must match, and so must the level rules.
