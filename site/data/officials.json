@@ -1,0 +1,720 @@
+{
+ "updated": "2026-12-21",
+ "source": "National leaders are from Wikipedia’s lists of current heads of state and government (read December 21, 2026) and finance ministers (read November 23, 2026).",
+ "nations": {
+  "US": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Donald Trump"
+   },
+   {
+    "role": "minister",
+    "title": "Treasury Secretary",
+    "name": "Scott Bessent"
+   }
+  ],
+  "CN": [
+   {
+    "role": "head",
+    "title": "Premier",
+    "name": "Li Qiang"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Xi Jinping"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Lan Fo'an"
+   }
+  ],
+  "JP": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Sanae Takaichi"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Satsuki Katayama"
+   }
+  ],
+  "GB": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Andy Burnham"
+   },
+   {
+    "role": "minister",
+    "title": "Chancellor of the Exchequer",
+    "name": "Rachel Reeves"
+   }
+  ],
+  "FR": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Sébastien Lecornu"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Emmanuel Macron"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Roland Lescure"
+   }
+  ],
+  "IT": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Giorgia Meloni"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Sergio Mattarella"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Giancarlo Giorgetti"
+   }
+  ],
+  "DE": [
+   {
+    "role": "head",
+    "title": "Chancellor",
+    "name": "Friedrich Merz"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Frank-Walter Steinmeier"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Lars Klingbeil"
+   }
+  ],
+  "IN": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Narendra Modi"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Droupadi Murmu"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Nirmala Sitharaman"
+   }
+  ],
+  "CA": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Mark Carney"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "François-Philippe Champagne"
+   }
+  ],
+  "BR": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Luiz Inácio Lula da Silva"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Dario Durigan"
+   }
+  ],
+  "ES": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Pedro Sánchez"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Arcadi España"
+   }
+  ],
+  "MX": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Claudia Sheinbaum"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Edgar Amador Zamora"
+   }
+  ],
+  "SG": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Lawrence Wong"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Tharman Shanmugaratnam"
+   }
+  ],
+  "AU": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Anthony Albanese"
+   },
+   {
+    "role": "minister",
+    "title": "Treasurer",
+    "name": "Jim Chalmers"
+   }
+  ],
+  "KR": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Lee Jae Myung"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Koo Yun-cheol"
+   }
+  ],
+  "BE": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Bart De Wever"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Jan Jambon"
+   }
+  ],
+  "PL": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Donald Tusk"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Karol Nawrocki"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Andrzej Domański"
+   }
+  ],
+  "NL": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Rob Jetten"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Eelco Heinen"
+   }
+  ],
+  "ID": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Prabowo Subianto"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Purbaya Yudhi Sadewa"
+   }
+  ],
+  "RU": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Mikhail Mishustin"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Vladimir Putin"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Anton Siluanov"
+   }
+  ],
+  "AR": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Javier Milei"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Luis Caputo"
+   }
+  ],
+  "IL": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Benjamin Netanyahu"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Isaac Herzog"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Bezalel Smotrich"
+   }
+  ],
+  "AT": [
+   {
+    "role": "head",
+    "title": "Chancellor",
+    "name": "Christian Stocker"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Alexander Van der Bellen"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Markus Marterbauer"
+   }
+  ],
+  "SA": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Mohammed bin Salman"
+   },
+   {
+    "role": "head",
+    "title": "King",
+    "name": "Salman"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Mohammed Al-Jadaan"
+   }
+  ],
+  "CH": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Guy Parmelin"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Karin Keller-Sutter"
+   }
+  ],
+  "GR": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Kyriakos Mitsotakis"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Konstantinos Tasoulas"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Kyriakos Pierrakakis"
+   }
+  ],
+  "TR": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Recep Tayyip Erdoğan"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Mehmet Şimşek"
+   }
+  ],
+  "TH": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Anutin Charnvirakul"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Ekniti Nitithanprapas"
+   }
+  ],
+  "ZA": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Cyril Ramaphosa"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Enoch Godongwana"
+   }
+  ],
+  "MY": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Anwar Ibrahim"
+   }
+  ],
+  "EG": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Mostafa Madbouly"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Abdel Fattah el-Sisi"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Ahmed Kouchouk"
+   }
+  ],
+  "CO": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Abelardo de la Espriella"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Germán Ávila Plazas"
+   }
+  ],
+  "PT": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Luís Montenegro"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "António José Seguro"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Joaquim Miranda Sarmento"
+   }
+  ],
+  "PK": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Shehbaz Sharif"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Asif Ali Zardari"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Muhammad Aurangzeb"
+   }
+  ],
+  "PH": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Bongbong Marcos"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Frederick Go"
+   }
+  ],
+  "SE": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Ulf Kristersson"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Elisabeth Svantesson"
+   }
+  ],
+  "NO": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Jonas Gahr Støre"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Jens Stoltenberg"
+   }
+  ],
+  "UA": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Serhii Koretskyi"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Volodymyr Zelenskyy"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Serhiy Marchenko"
+   }
+  ],
+  "IE": [
+   {
+    "role": "head",
+    "title": "Taoiseach",
+    "name": "Micheál Martin"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Catherine Connolly"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Simon Harris"
+   }
+  ],
+  "BD": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Tarique Rahman"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Mirza Fakhrul Islam Alamgir"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Amir Khasru Mahmud Chowdhury"
+   }
+  ],
+  "CL": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "José Antonio Kast"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Jorge Quiroz"
+   }
+  ],
+  "NZ": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Christopher Luxon"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Nicola Willis"
+   }
+  ],
+  "VN": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Lê Minh Hưng"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Tô Lâm"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Ngô Văn Tuấn"
+   }
+  ],
+  "NG": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Bola Tinubu"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Wale Edun"
+   }
+  ],
+  "PE": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Keiko Fujimori"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Rodolfo Acuña"
+   }
+  ],
+  "KE": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "William Ruto"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "John Mbadi"
+   }
+  ],
+  "LK": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Anura Kumara Dissanayake"
+   }
+  ],
+  "GH": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "John Mahama"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Cassiel Ato Forson"
+   }
+  ],
+  "ET": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Abiy Ahmed"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Taye Atske Selassie"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Ahmed Shide"
+   }
+  ],
+  "LB": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Nawaf Salam"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Joseph Aoun"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Yassine Jaber"
+   }
+  ],
+  "ZM": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Hakainde Hichilema"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Situmbeko Musokotwane"
+   }
+  ],
+  "JM": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Andrew Holness"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Fayval Williams"
+   }
+  ]
+ }
+}

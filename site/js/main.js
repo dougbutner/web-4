@@ -5,6 +5,10 @@ import { ring } from './ring.js';
 import { growth } from './growth.js';
 import { calculator } from './calculator.js';
 import { petition } from './petition.js';
+import { letter } from './letter.js';
+import { progress } from './progress.js';
+import { score } from './score.js';
+import * as api from './api.js';
 
 const capital = s => s[0].toUpperCase() + s.slice(1);
 const opened = Date.now();
@@ -32,7 +36,7 @@ function choose(c) { if (c === current) return; current = c; $('#country').value
 
 // ---- Swipeable nations
 const track = $('#track'), select = $('#country');
-let slides = [];
+let slides = [], trackWidth = track.clientWidth;
 function build() {
   const order = [home, ...COUNTRIES.filter(c => c !== home)];
   select.replaceChildren(...[...COUNTRIES].sort((a, b) => a.name.localeCompare(b.name)).map(c => new Option(c.name, c.code)));
@@ -58,7 +62,7 @@ const watch = new IntersectionObserver(entries => {
     const on = e.intersectionRatio > 0.6;
     if (on === e.target.classList.contains('on')) continue;
     e.target.classList.toggle('on', on);
-    if (on) { choose(byCode(e.target.dataset.code)); countUp(e.target); }
+    if (on && track.clientWidth === trackWidth) { choose(byCode(e.target.dataset.code)); countUp(e.target); }
   }
 }, { root: track, threshold: [0, 0.6, 0.9] });
 
@@ -72,10 +76,10 @@ function countUp(slide) {
     if (p < 1) requestAnimationFrame(step); else slide.counting = false;
   })(start);
 }
-function go(i) {
+function go(i, instant = calm) {
   touched = true;
   const s = slides[(i + slides.length) % slides.length];
-  track.scrollTo({ left: s.offsetLeft - track.offsetLeft - (track.clientWidth - s.offsetWidth) / 2, behavior: calm || Math.abs(i - at()) > 3 ? 'instant' : 'smooth' });
+  track.scrollTo({ left: s.offsetLeft - track.offsetLeft - (track.clientWidth - s.offsetWidth) / 2, behavior: instant || Math.abs(i - at()) > 3 ? 'instant' : 'smooth' });
 }
 const at = () => slides.findIndex(s => s.dataset.code === current.code);
 $('#next').onclick = () => go(at() + 1);
@@ -124,22 +128,39 @@ fit(world, { max: 330 });
 build();
 listeners.push(growth(current), calculator(current));
 showReset(current);
-const setPetitionCountry = petition(home);
+const load = (file, empty) => fetch('data/' + file).then(r => r.ok ? r.json() : empty).catch(() => empty);
+const [officials, population] = await Promise.all([load('officials.json', { updated: '', source: '', nations: {} }), load('population.json', {})]);
+$('#officials-source').textContent = officials.source;
+const signing = petition(home.code);
+const writeTo = letter(officials);
+listeners.push(progress(current.code, officials, population, writeTo));
+score(signing.needSignature);
+const sample = $('#sample');
+sample.hidden = api.live;
+sample.onclick = () => { api.showSample(!api.isSample()); sample.textContent = api.isSample() ? 'Hide sample data' : 'Show sample data'; };
+api.start().catch(err => { $('#form-msg').textContent = `Sign-in isn’t working right now: ${err.message}.`; }).then(() => api.refresh()).catch(() => {});
+
+// Feathers fan out from the centre, long to short
+$('#wings').innerHTML = [1, -1].map(side => `<g transform="scale(${side} 1)">` + Array.from({ length: 13 }, (_, i) =>
+  `<rect x="26" y="-15" width="${560 - i * 31}" height="30" rx="15" fill="${['#1f3bff', '#ff9ed2', '#ffc83d'][i % 3]}" transform="rotate(${-34 + i * 5.2})"/>`).reverse().join('') + '</g>').join('');
 tick();
 setInterval(tick, calm ? 1000 : 60);
 
-let width = innerWidth;
-addEventListener('resize', () => {
-  if (innerWidth === width) return; // phone toolbars change the height only
-  width = innerWidth;
-  fit(world, { max: 330 }); slides.forEach(s => fit($('.num', s), { max: 260 })); showReset(current); go(at());
-});
+// Resizing or turning a phone must not change which nation is showing
+function hold() { const was = touched; go(at(), true); touched = was; }
+addEventListener('resize', hold);
+new ResizeObserver(() => {
+  if (track.clientWidth === trackWidth) return;
+  trackWidth = track.clientWidth;
+  fit(world, { max: 330 }); slides.forEach(s => fit($('.num', s), { max: 260 })); showReset(current);
+  hold();
+}).observe(track);
 
 // ---- The IP address wins over the clock, unless the visitor has already started swiping
 guessFromIp(CONFIG.ipLookup).then(code => {
   const c = byCode(code);
   if (!code || byCode(asked)) return;
-  setPetitionCountry(code);
+  signing.setCountry(code);
   if (!c || c === home || touched) return;
   home = c; build(); choose(c);
 });
