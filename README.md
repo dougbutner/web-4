@@ -11,6 +11,8 @@ douglas@cxc.world
 
 This README features a description of the next evolution of the web, **web 4**. As the technologies emerge, this repo will also feature code and links to the associated technologies. For more cool Web 4 stuff, visit the [**Awesome Web 4**](https://github.com/dougbutner/awesome-web4) repo.
 
+It also holds the [**Global Debt Reset**](Global-Debt-Reset/PLAN.md), a plan to end compounding interest between nations, and its [website](site/).
+
 # What is Web 4?
 
 Web 4 is a set of four **modular paradigms** (time tokens, provable personhood, information entropy, and geosocial systems) that allow integration of **provable democracy in any social system** that seeks to be more collaborative (organization, government, community, etc.). Modularity allows any project to adopt one or more of these principles to **increase the accuracy, fairness, and transparency** of each individual's role in **collaboration**. Furthermore, web 4 is designed to be biomimetic, defined as reflecting natural cycles and systems.  

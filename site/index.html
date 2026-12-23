@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Debt Reset</title>
+<meta name="description" content="The world owes $372 trillion, to itself. See what your country owes, where compounding interest takes it, and sign the petition to stop it.">
+<meta property="og:title" content="The world owes $372 trillion. To itself.">
+<meta property="og:description" content="Keep the debt. Stop the compounding. Pay each other in attention, trade and business instead.">
+<meta name="claude:search" content="A single scrolling site for the Global Debt Reset proposal. It shows what each nation owes in very large numbers, how compounding interest grows that debt, and what nations could receive instead. Visitors can swipe between countries, adjust a calculator, sign a petition and draft a letter to a representative.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ff4b1f'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23170b14' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#start">Global Debt Reset</a>
+  <nav aria-label="Main">
+    <a href="#nations">Nations</a><a href="#reset">The reset</a><a href="#questions">Questions</a>
+    <a class="btn small" href="#petition">Sign</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="start">
+  <h1><span class="lead">The world owes</span>
+    <span class="fitbox"><span id="world" class="num">$372,000,000,000,000</span></span>
+    <span class="punch">to itself.</span></h1>
+  <div class="pitch">
+    <p>Compounding interest keeps that number growing after the borrowed money is spent. The Global Debt Reset keeps the debt and ends the compounding between nations, before it becomes a pretext for war.</p>
+    <p class="acts"><a class="btn" href="#nations">See what your country owes</a> <a class="link" href="#petition">Sign the petition</a></p>
+  </div>
+  <canvas id="ring-debt" class="ring" role="img" aria-label="A ring of 52 nations joined to each other by lines of debt"></canvas>
+</section>
+
+<section class="nations" id="nations" aria-labelledby="nations-h">
+  <div class="wrap bar">
+    <h2 id="nations-h">What each nation owes</h2>
+    <div class="pick">
+      <label for="country">Country</label><select id="country"></select>
+      <button type="button" id="prev" aria-label="Previous nation">←</button><button type="button" id="next" aria-label="Next nation">→</button>
+    </div>
+  </div>
+  <div id="track" class="track" tabindex="0" role="group" aria-label="Nations, swipe or use the arrow keys"></div>
+  <p class="wrap note" id="nation-note">Swipe sideways to see other nations.</p>
+</section>
+
+<section class="growth" id="growth" aria-labelledby="growth-h">
+  <div class="stage">
+    <div class="wrap">
+      <h2 id="growth-h">If the interest is never paid down, <span id="g-name">the United States</span> will owe</h2>
+      <p class="big"><span id="g-num" class="num"></span></p>
+      <p class="year">in <b id="g-year"></b><span id="g-note"></span></p>
+      <div id="chart"></div>
+      <ul class="key">
+        <li><i class="k1"></i>Owed today <b id="k1"></b></li>
+        <li><i class="k2"></i>Interest on it <b id="k2"></b></li>
+        <li><i class="k3"></i>Interest on the interest <b id="k3"></b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="why wrap2" aria-labelledby="why-h">
+  <h2 id="why-h">Why it can’t fix itself</h2>
+  <div class="cols">
+    <p class="say">When interest grows faster than the economy that pays it, the debt outruns every honest attempt to catch it.</p>
+    <div>
+      <p>A nation in that position has four ways out from the inside: cut what it spends on its people, tax them more, let inflation shrink the money, or default. Each one moves the loss to somebody else. None of them removes the compounding that caused it.</p>
+      <p>The US Congressional Budget Office expects the average interest rate on federal debt to pass the growth rate of the economy later this decade.<a class="ref" href="#sources" aria-label="Source 4">4</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="scenes" id="scenarios" aria-labelledby="scenes-h">
+  <h2 class="wrap" id="scenes-h">What happens if nothing changes</h2>
+  <article class="scene s1"><div class="wrap">
+    <p class="fig num" data-count="3.7" data-suffix=" billion" data-digits="1">3.7 billion</p>
+    <div><h3>Interest comes before people</h3>
+    <p>That many people already live in countries that spend more on interest than on health or on education.<a class="ref" href="#sources" aria-label="Source 5">5</a> If rates hold, more countries join them.</p></div>
+  </div></article>
+  <article class="scene s2"><div class="wrap">
+    <p class="fig num" data-count="2.1" data-prefix="$" data-suffix=" trillion" data-digits="1">$2.1 trillion</p>
+    <div><h3>The bill doubles</h3>
+    <p>US net interest was $970 billion in 2025. The Congressional Budget Office projects $2.1 trillion a year by 2036.<a class="ref" href="#sources" aria-label="Source 4">4</a> Much of it will be paid with new borrowing.</p></div>
+  </div></article>
+  <article class="scene s3"><div class="wrap">
+    <p class="fig num">Default</p>
+    <div><h3>Someone stops paying</h3>
+    <p>Zambia, Sri Lanka and Ghana have all defaulted since 2020. Those were small economies. Nobody knows how today’s markets would absorb a default by one of the largest, whose debt banks and governments everywhere hold as savings.</p></div>
+  </div></article>
+  <article class="scene s4"><div class="wrap">
+    <p class="fig num">War</p>
+    <div><h3>Debt becomes the pretext</h3>
+    <p>It has before. In 1902 Britain, Germany and Italy sent warships to blockade Venezuela over unpaid debts.<a class="ref" href="#sources" aria-label="Source 7">7</a> In 1923 France and Belgium occupied Germany’s Ruhr over missed reparations.<a class="ref" href="#sources" aria-label="Source 8">8</a></p>
+    <p>Several of today’s largest debtors and creditors have nuclear weapons. If nothing changes, debt can be used as the pretext for a global nuclear war.</p></div>
+  </div></article>
+</section>
+
+<section class="reset" id="reset" aria-labelledby="reset-h">
+  <div class="wrap">
+    <h2 id="reset-h">Keep the debt. Stop the compounding.</h2>
+    <div class="fitbox"><span id="r-num" class="num"></span></div>
+    <p class="cap"><span id="r-name"></span> still owes every dollar it borrowed. From the day of the reset, the number stops growing on its own.</p>
+    <ol class="steps">
+      <li><h3>Freeze</h3><p>Nations agree to stop charging each other compounding interest, all on the same day.</p></li>
+      <li><h3>Repay</h3><p>What was borrowed is still owed. Every payment now makes the debt smaller.</p></li>
+      <li><h3>Repair</h3><p>Nations that give up interest are repaid in attention, trade and business.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="paths" id="paths" aria-labelledby="paths-h">
+  <div class="wrap">
+    <h2 id="paths-h">What nations get back</h2>
+    <p class="intro">Giving up interest is a real sacrifice. The plan measures it, then pays it back three ways. Each nation chooses its own mix.</p>
+    <div class="three">
+      <article class="p1"><h3>Attention</h3>
+        <p>People in the debtor nation spend time with the creditor nation’s music, films, food, language and sport. That time is counted, and it settles what the interest would have been.</p>
+        <p class="eg">A nation owed interest gets an audience.</p></article>
+      <article class="p2"><h3>Trade</h3>
+        <p>The creditor’s exporters sell into the debtor nation without import tariffs, or with tax relief, until the tariffs they were spared equal the interest given up.</p>
+        <p class="eg">A nation owed interest gets an open door.</p></article>
+      <article class="p3"><h3>Markets</h3>
+        <p>A shared platform connects small and large businesses with suppliers and buyers across borders. The host nation decides which of its businesses get boosted. Each boost is valued and counted against the interest.</p>
+        <p class="eg">A nation owed interest gets customers.</p></article>
+    </div>
+
+    <form class="calc" id="calc" aria-labelledby="calc-h">
+      <div class="calc-in">
+        <h3 id="calc-h">Try a mix for <span id="c-name"></span></h3>
+        <div class="slide"><label for="m0">Attention</label><output id="o0" for="m0"></output><input type="range" id="m0" min="0" max="100" value="30"></div>
+        <div class="slide"><label for="m1">Trade</label><output id="o1" for="m1"></output><input type="range" id="m1" min="0" max="100" value="40"></div>
+        <div class="slide"><label for="m2">Markets</label><output id="o2" for="m2"></output><input type="range" id="m2" min="0" max="100" value="30"></div>
+        <div class="slide"><label for="hour">Value of one hour of attention</label><output id="o3" for="hour"></output><input type="range" id="hour" min="0.25" max="10" step="0.25" value="1"></div>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <p>Interest its lenders would give up in one year</p>
+        <p class="fig num" id="c-total"></p>
+        <div class="mix" aria-hidden="true"><i class="k1"></i><i class="k2"></i><i class="k3"></i></div>
+        <ul id="c-list"></ul>
+        <p class="fine">Illustration only. It uses the whole public debt at <span id="c-rate"></span>, including debt owed to a nation’s own citizens, who are outside this deal.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="petition" id="petition" aria-labelledby="pet-h">
+  <div class="wrap two">
+    <div>
+      <h2 id="pet-h">Sign the petition</h2>
+      <p class="say">We ask our governments to negotiate an end to compounding interest between nations, and to repair the loss through attention, trade and shared markets.</p>
+      <p id="totals" class="totals" hidden></p>
+    </div>
+    <div>
+      <p id="preview" class="preview" hidden>This is a preview. Signatures aren’t being collected yet, so what you enter stays on this device and isn’t counted.</p>
+      <form id="sign">
+        <fieldset class="stance"><legend>Where do you stand?</legend>
+          <label><input type="radio" name="stance" value="approve" id="st-a" checked><span><b>I approve the plan</b>Count me as a supporter.</span></label>
+          <label><input type="radio" name="stance" value="interested" id="st-i"><span><b>I want to learn more</b>Count me as interested.</span></label>
+        </fieldset>
+        <div class="pair">
+          <p><label for="name">Name</label><input id="name" name="name" autocomplete="name" required minlength="2" maxlength="120"></p>
+          <p><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254"></p>
+        </div>
+        <div class="pair">
+          <p><label for="s-country">Country</label><select id="s-country" name="country" autocomplete="country"></select></p>
+          <p><label for="role">Signing as</label><select id="role" name="role">
+            <option value="citizen">A citizen</option><option value="local">A mayor or local official</option>
+            <option value="state">A state or provincial official</option><option value="national">A senator, MP or national official</option></select></p>
+        </div>
+        <p id="office-row" hidden><label for="office">Office you hold</label><input id="office" name="office" maxlength="200" placeholder="Senator for Ohio"><small>We check every official before their signature counts as one.</small></p>
+        <label class="check"><input type="checkbox" id="consent" required><span>Store my name, email and country to count my signature. They won’t be published or sold.</span></label>
+        <button class="btn" type="submit">Sign the petition</button>
+        <p id="sign-msg" class="msg" role="status"></p>
+      </form>
+      <div id="signed" hidden>
+        <h3 id="signed-h" tabindex="-1"></h3><p id="signed-p"></p>
+        <p class="acts"><a class="btn" href="#letter">Write to your representative</a> <button type="button" class="link" id="switch"></button></p>
+        <p id="signed-msg" class="msg" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="letter" id="letter" aria-labelledby="let-h">
+  <div class="wrap two">
+    <div>
+      <h2 id="let-h">Ask your representative to sign</h2>
+      <p>Pick who speaks for you. We write the draft and you send it, from your own email or their contact page. The letter includes a link where they can sign as an official.</p>
+      <div id="us">
+        <p><label for="state">State or territory</label><select id="state"><option value="">Choose one</option></select></p>
+        <p><label for="member">Representative</label><select id="member" disabled><option value="">Choose a state first</option></select></p>
+        <p class="hint">Not sure of your district? <a href="https://www.house.gov/representatives/find-your-representative">Look it up by ZIP code</a>.</p>
+      </div>
+      <div id="other" hidden>
+        <p><label for="rep-name">Representative’s name</label><input id="rep-name" maxlength="120"></p>
+        <p><label for="rep-email">Their email</label><input id="rep-email" type="email" maxlength="254"></p>
+      </div>
+    </div>
+    <div>
+      <p><label for="body">Your letter</label><textarea id="body" rows="15"></textarea></p>
+      <p class="acts"><button type="button" class="btn" id="copy">Copy letter</button>
+        <a class="link" id="open-form" target="_blank" rel="noopener" hidden>Open their contact page</a>
+        <a class="link" id="open-mail">Open in my email app</a></p>
+      <p id="rep-phone"></p>
+      <p id="letter-done"><button type="button" class="link" id="sent">I sent it</button></p>
+      <p id="letter-msg" class="msg" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section class="refer" id="refer" aria-labelledby="ref-h">
+  <div class="wrap">
+    <h2 id="ref-h">Bring others and erase more</h2>
+    <p class="intro">Every point erases $1 million of symbolic debt. It’s a scoreboard, not money, and it shows leaders how many people are behind this.</p>
+    <div class="score">
+      <div><p class="cap">Symbolic debt you’ve erased</p><div class="fitbox"><span class="num" id="erased">$0</span></div>
+        <p id="rank"></p></div>
+      <div class="share"><label for="ref-link">Your referral link</label>
+        <div class="copyrow"><input id="ref-link" readonly><button type="button" class="btn" id="ref-copy">Copy</button></div>
+        <p id="ref-msg" class="msg" role="status"></p></div>
+    </div>
+    <div id="points" class="points"></div>
+    <p class="note">Officials count for the bonus once we’ve checked who they are.</p>
+  </div>
+</section>
+
+<section class="ties" id="ties" aria-labelledby="ties-h">
+  <canvas id="ring-ties" class="ring" role="img" aria-label="The same ring of nations, now joined by many-coloured lines of exchange"></canvas>
+  <div class="wrap">
+    <h2 id="ties-h">We protect what we feel connected to</h2>
+    <div class="cols">
+      <div><h3>The living world</h3><p>People who feel connected to nature do more to look after it. A meta-analysis of studies on the question found the link holds across them.<a class="ref" href="#sources" aria-label="Source 9">9</a></p></div>
+      <div><h3>Each other</h3><p>Contact between groups lowers prejudice. That is the finding of a review of 515 studies.<a class="ref" href="#sources" aria-label="Source 10">10</a> It’s harder to go to war with people whose songs you know.</p></div>
+    </div>
+    <div class="futures">
+      <div class="f-no"><h3>Without the plan</h3><p>Debt can be the pretext for a global nuclear war.</p></div>
+      <div class="f-yes"><h3>With the plan</h3><p>The same debt becomes the reason the world’s cultures meet, and it’s fun.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="games" id="games" aria-labelledby="games-h">
+  <div class="wrap">
+    <h2 id="games-h">Then we play</h2>
+    <p class="intro">We will create games where nations send their best in everything the Olympics leaves out. The world watches, and that attention pays down what interest used to demand.</p>
+    <ul class="events" aria-label="Events">
+      <li>Cooking</li><li>Video games</li><li>Dance</li><li>Street art</li><li>Song</li><li>Film</li><li>Storytelling</li><li>Craft</li><li>Folk sports</li>
+    </ul>
+    <p class="close">Interest pays whoever already holds the debt. This money lands with cooks, players, artists and the towns that host them.</p>
+    <p class="acts"><a class="btn" href="#petition">Sign the petition</a></p>
+  </div>
+</section>
+
+<section class="questions wrap2" id="questions" aria-labelledby="q-h">
+  <h2 id="q-h">Fair questions</h2>
+  <details><summary>Does this cancel anyone’s savings?</summary><p>It isn’t meant to. The deal is between nations. Most government debt is held at home by pension funds, banks and citizens, and those holders are outside the first stage. Foreign holders own roughly $9.3 trillion of about $41 trillion in US debt,<a class="ref" href="#sources" aria-label="Source 6">6</a> and some of those are private investors too.</p></details>
+  <details><summary>Why would a creditor nation agree?</summary><p>Because interest that can’t be paid isn’t income. A creditor swaps a promise that may end in default or inflation for market access, customers and an audience it can use now.</p></details>
+  <details><summary>Can attention alone cover it?</summary><p>For the largest debts, no. Move the sliders above and you’ll see how many hours it would take. That’s why trade and markets are part of the plan.</p></details>
+  <details><summary>Won’t nations just borrow more?</summary><p>They could, and it’s the hardest part of the plan. New lending between members would have to follow the same rule, with no compounding, or the problem comes back. The exact limits are still to be negotiated.</p></details>
+  <details><summary>Is any government behind this?</summary><p>No. This is an independent proposal. The <a href="https://github.com/dougbutner/web-4/tree/master/Global-Debt-Reset">full plan</a> is public and open to criticism.</p></details>
+</section>
+</main>
+
+<footer id="sources">
+  <div class="wrap">
+    <h2>Sources</h2>
+    <ol>
+      <li><a href="https://mlq.ai/news/global-debt-hits-record-372-trillion-as-governments-and-ai-infrastructure-compete-for-capital-iif-says/">World debt, $372 trillion</a>: Institute of International Finance, Global Debt Monitor, third quarter 2026, as reported by Reuters. Covers governments, companies and households. The moving digits since you arrived use its average growth for January to September 2026.</li>
+      <li><a href="https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny">US debt</a>: US Treasury, Debt to the Penny, <span id="us-date"></span>, carried forward at its recent rate of growth. US interest uses the 3.63% average rate on Treasury debt.</li>
+      <li><a href="https://www.visualcapitalist.com/the-worlds-121-trillion-in-government-debt-by-country/">Other nations’ debt</a>: IMF World Economic Outlook, October 2026, general government gross debt. <a href="https://www.worldometers.info/world-population/population-by-country/">Population</a>: UN estimates for 2026. <a href="https://analysis-atlas.com/research/global-sovereign-debt-fiscal-sustainability/">Interest</a>: 2025 interest divided by debt for the UK, France, Italy, Germany and Spain. Every other nation uses a world average of about 3.1%, so treat its interest as a rough guide.</li>
+      <li><a href="https://www.crfb.org/papers/cbos-february-2026-budget-and-economic-outlook">US outlook</a>: Congressional Budget Office, February 2026, summarised by the Committee for a Responsible Federal Budget.</li>
+      <li><a href="https://unctad.org/publication/world-of-debt">Interest compared with health and education</a>: UN Trade and Development, A World of Debt, 2026.</li>
+      <li><a href="https://lapaasvoice.com/foreign-holdings-of-us-treasuries-hit-9-33-trillion-as-japan-adds-31-billion">Foreign holdings of US debt</a>: US Treasury international capital data, 2026, as reported.</li>
+      <li><a href="https://www.theodorerooseveltcenter.org/encyclopedia/foreign-affairs/venezuela-debt-crisis/">Venezuela, 1902</a>: Theodore Roosevelt Center.</li>
+      <li><a href="https://en.wikipedia.org/wiki/Occupation_of_the_Ruhr">The Ruhr, 1923</a>: Wikipedia.</li>
+      <li><a href="https://summit.sfu.ca/item/17937">Connection to nature</a>: Mackay and Schmitt, 2019.</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/16737372/">Contact between groups</a>: Pettigrew and Tropp, 2006.</li>
+    </ol>
+    <p>Growth charts show what happens if interest is added to the debt each year and nothing is repaid. They are illustrations, not forecasts. The lines in the ring drawings are decorative and don’t show real loans.</p>
+    <p>To show your country first, this page asks <a href="https://country.is/">country.is</a> which country your internet address is in. We don’t keep the answer.</p>
+  </div>
+</footer>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
