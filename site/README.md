@@ -2,15 +2,27 @@
 
 A static page with no build step. To run it: `python3 -m http.server -d site`, then open http://localhost:8000.
 
-**Publish:** in the repository's Settings, under Pages, set Source to "GitHub Actions". Each push to `master` that changes the site publishes it, and it republishes daily with the latest US debt figure and Congress list.
+**Publish:** in the repository's Settings, under Pages, set Source to "GitHub Actions". Each push to `master` that changes the site publishes it. It also republishes daily with fresh data.
 
-**Open the petition:** until this is done the page runs in preview mode, says so, and sends nothing.
+## Open the petition
 
-1. Create a Supabase project and run `backend/supabase.sql` in its SQL editor.
-2. Put the project URL and the public anon key in `js/config.js`. Never use the service key.
+Until this is done the page runs in preview mode, says so, and sends nothing. Signatures are saved in a private Google Sheet. [`backend/README.md`](../backend/README.md) has the setup steps, and how to check officials and remove signatures.
 
-**Check officials:** a signature from an official earns no bonus until you confirm the person and set `verified` to true on their row in the `signatures` table.
+## What counts as a signature
 
-**Known limits:** email addresses aren't confirmed and there is no bot check, so add both before promoting the petition widely. "I sent it" is taken on trust.
+One confirmed Google account or email address, a full name, a postal code, a country, a signed statement that these are true, the date, and the version of the wording signed.
 
-**Update figures:** country debt is in `js/countries.js`. The world total is in `index.html` and `js/main.js`. Points are in `js/config.js` and `backend/supabase.sql`, which must match.
+## Keep the data current
+
+`python scripts/refresh_data.py` updates everything below, and the daily publish runs it. Add `--check` to see what is out of date without changing anything.
+
+| File | What it holds |
+|---|---|
+| `data/us-debt.json` | US debt, from the Treasury |
+| `data/congress.json` | Members of the US Congress and their contact pages |
+| `data/officials.json` | Heads of state and government, from Wikidata, and finance ministers, by hand |
+| `data/population.json` | Populations, used for the signature targets |
+
+The script replaces a head of state or government only when Wikidata shows someone who recently took office. It prints `check by hand` for anything it isn't sure about, and those lines appear in the publish log. Finance ministers have no reliable open source, so check them by hand every couple of months.
+
+Country debt is in `js/countries.js` and the world total is in `index.html` and `js/main.js`; update those by hand. Points are in `js/config.js` and `backend/Code.gs`, which must match, and so must the level rules.

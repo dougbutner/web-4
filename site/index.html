@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Global Debt Reset</title>
-<meta name="description" content="The world owes $372 trillion, to itself. See what your country owes, where compounding interest takes it, and sign the petition to stop it.">
+<meta name="description" content="The world owes $372 trillion, to itself. See what your country owes, where compounding interest takes it, and sign the petition to transmute it.">
 <meta property="og:title" content="The world owes $372 trillion. To itself.">
-<meta property="og:description" content="Keep the debt. Stop the compounding. Pay each other in attention, trade and business instead.">
-<meta name="claude:search" content="A single scrolling site for the Global Debt Reset proposal. It shows what each nation owes in very large numbers, how compounding interest grows that debt, and what nations could receive instead. Visitors can swipe between countries, adjust a calculator, sign a petition and draft a letter to a representative.">
+<meta property="og:description" content="We’re not erasing the debt. We’re transmuting the compounding interest into attention, trade and business.">
+<meta name="claude:search" content="A single scrolling site for the Global Debt Reset proposal. It shows what each nation owes in very large numbers, how compounding interest grows that debt, and what nations could receive instead. Visitors can swipe between countries, adjust a calculator, sign a petition, draft a letter to an official, get a numbered referral link and follow each nation through three levels of commitment.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ff4b1f'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23170b14' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
@@ -17,8 +17,8 @@
 <header class="top">
   <a class="brand" href="#start">Global Debt Reset</a>
   <nav aria-label="Main">
-    <a href="#nations">Nations</a><a href="#reset">The reset</a><a href="#questions">Questions</a>
-    <a class="btn small" href="#petition">Sign</a>
+    <a href="#nations">Nations</a><a href="#reset">The reset</a><a href="#progress">Progress</a><a href="#refer">Leaderboard</a>
+    <a class="btn small" href="#petition" data-sign>Sign</a>
   </nav>
 </header>
 
@@ -28,8 +28,8 @@
     <span class="fitbox"><span id="world" class="num">$372,000,000,000,000</span></span>
     <span class="punch">to itself.</span></h1>
   <div class="pitch">
-    <p>Compounding interest keeps that number growing after the borrowed money is spent. The Global Debt Reset keeps the debt and ends the compounding between nations, before it becomes a pretext for war.</p>
-    <p class="acts"><a class="btn" href="#nations">See what your country owes</a> <a class="link" href="#petition">Sign the petition</a></p>
+    <p>Compounding interest keeps that number growing after the borrowed money is spent. The Global Debt Reset transmutes that interest into value nations can share, before the debt becomes a pretext for war.</p>
+    <p class="acts"><a class="btn" href="#nations">See what your country owes</a> <a class="link" href="#petition" data-sign>Sign the petition</a></p>
   </div>
   <canvas id="ring-debt" class="ring" role="img" aria-label="A ring of 52 nations joined to each other by lines of debt"></canvas>
 </section>
@@ -98,9 +98,26 @@
   </div></article>
 </section>
 
+<section class="fun" id="fun" aria-labelledby="fun-h">
+  <div class="wrap">
+    <h2 id="fun-h" class="fig num">Fun</h2>
+    <div class="cols">
+      <div><h3>Debt becomes the pretext</h3>
+        <p class="say">This time, for meeting each other. In place of imbalanced math, we can create organic fun and shared understanding.</p></div>
+      <p>Human value will continue to exist beyond the invented money system. People share value in any system they’re placed in.</p>
+    </div>
+    <dl class="truths">
+      <div><dt>Attention</dt><dd>is the most fundamental currency humans have.</dd></div>
+      <div><dt>Awareness</dt><dd>is the most enabling concept.</dd></div>
+      <div><dt>Sovereignty</dt><dd>is the most stabilizing concept.</dd></div>
+    </dl>
+    <p class="acts"><a class="btn" href="#petition" data-sign="approve">Sign for this future</a></p>
+  </div>
+</section>
+
 <section class="reset" id="reset" aria-labelledby="reset-h">
   <div class="wrap">
-    <h2 id="reset-h">Keep the debt. Stop the compounding.</h2>
+    <h2 id="reset-h">We’re not erasing the debt. We’re transmuting the compounding interest.</h2>
     <div class="fitbox"><span id="r-num" class="num"></span></div>
     <p class="cap"><span id="r-name"></span> still owes every dollar it borrowed. From the day of the reset, the number stops growing on its own.</p>
     <ol class="steps">
@@ -109,6 +126,12 @@
       <li><h3>Repair</h3><p>Nations that give up interest are repaid in attention, trade and business.</p></li>
     </ol>
   </div>
+</section>
+
+<section class="wings" aria-labelledby="wings-h">
+  <svg id="wings" viewBox="-620 -365 1240 480" aria-hidden="true"></svg>
+  <div class="wrap"><h2 id="wings-h">Returning value that lasts</h2>
+  <p class="say">Grant wings, don’t cripple nations.</p></div>
 </section>
 
 <section class="paths" id="paths" aria-labelledby="paths-h">
@@ -146,61 +169,97 @@
   </div>
 </section>
 
+<section class="progress" id="progress" aria-labelledby="pro-h">
+  <div class="wrap">
+    <h2 id="pro-h">Three steps to a reset</h2>
+    <p class="intro"><b id="p-name"></b> <span id="p-now"></span>.</p>
+    <ol id="ladder">
+      <li><h3>Interested</h3><p>Any government official signs, or more than 1,000 people for every 10 million who live there.</p>
+        <div class="meter"><i id="p-bar"></i></div><p id="p-signs"></p></li>
+      <li><h3>Exploring</h3><p>A minister or central bank governor signs, and the nation studies what the plan would mean for it.</p></li>
+      <li><h3>On board</h3><p>The head of state or government approves the plan.</p></li>
+    </ol>
+    <details class="fold" id="top-fold"><summary id="top-summary">Top nations</summary><ol id="top"></ol></details>
+    <div class="cols">
+      <div><h3 id="can-h">Who can move this nation forward</h3><ul id="can" class="rows"></ul><p id="can-note" class="fine2"></p></div>
+      <div><h3>Officials who have signed</h3><p id="sup-note" class="fine2"></p><ul id="sup" class="rows"></ul></div>
+    </div>
+    <p class="acts"><a class="btn" href="#petition" data-sign>Add your signature</a> <button type="button" class="link sample" id="sample" hidden>Show sample data</button></p>
+  </div>
+</section>
+
 <section class="petition" id="petition" aria-labelledby="pet-h">
   <div class="wrap two">
     <div>
       <h2 id="pet-h">Sign the petition</h2>
-      <p class="say">We ask our governments to negotiate an end to compounding interest between nations, and to repair the loss through attention, trade and shared markets.</p>
+      <p class="say">We ask our governments to negotiate an end to compounding interest between nations, and to return that value through attention, trade and shared markets.</p>
       <p id="totals" class="totals" hidden></p>
+      <h3 class="real">What makes your signature count</h3>
+      <ul class="ticks"><li>Your full name and postal code, so an office can see you’re a real constituent</li><li>A confirmed Google account or email address, one signature each</li><li>Your statement that it’s all true, saved with the date and the exact wording you signed</li></ul>
     </div>
-    <div>
+    <div id="sign-slot"><div id="sign-box">
       <p id="preview" class="preview" hidden>This is a preview. Signatures aren’t being collected yet, so what you enter stays on this device and isn’t counted.</p>
       <form id="sign">
         <fieldset class="stance"><legend>Where do you stand?</legend>
-          <label><input type="radio" name="stance" value="approve" id="st-a" checked><span><b>I approve the plan</b>Count me as a supporter.</span></label>
-          <label><input type="radio" name="stance" value="interested" id="st-i"><span><b>I want to learn more</b>Count me as interested.</span></label>
+          <label><input type="radio" name="stance" value="approve" id="st-approve" checked><span><b>I approve the plan</b>Count me as a supporter.</span></label>
+          <label><input type="radio" name="stance" value="interested" id="st-interested"><span><b>I want to learn more</b>Count me as interested.</span></label>
         </fieldset>
-        <div class="pair">
-          <p><label for="name">Name</label><input id="name" name="name" autocomplete="name" required minlength="2" maxlength="120"></p>
-          <p><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254"></p>
-        </div>
+        <p><label for="name">Full legal name</label><input id="name" name="name" autocomplete="name" required minlength="3" maxlength="120" pattern=".*\S\s+\S.*" title="Enter your first and last name"></p>
         <div class="pair">
           <p><label for="s-country">Country</label><select id="s-country" name="country" autocomplete="country"></select></p>
-          <p><label for="role">Signing as</label><select id="role" name="role">
-            <option value="citizen">A citizen</option><option value="local">A mayor or local official</option>
-            <option value="state">A state or provincial official</option><option value="national">A senator, MP or national official</option></select></p>
+          <p><label for="postal">Postal or ZIP code</label><input id="postal" name="postal" autocomplete="postal-code" required minlength="2" maxlength="80"><small>No postal codes there? Enter your town.</small></p>
         </div>
-        <p id="office-row" hidden><label for="office">Office you hold</label><input id="office" name="office" maxlength="200" placeholder="Senator for Ohio"><small>We check every official before their signature counts as one.</small></p>
-        <label class="check"><input type="checkbox" id="consent" required><span>Store my name, email and country to count my signature. They won’t be published or sold.</span></label>
-        <button class="btn" type="submit">Sign the petition</button>
-        <p id="sign-msg" class="msg" role="status"></p>
+        <p><label for="role">Signing as</label><select id="role" name="role"></select></p>
+        <p id="office-row" hidden><label for="office">Office you hold</label><input id="office" name="office" maxlength="200" placeholder="Senator for Ohio"><small>We check every official. Once checked, your name, office and choice are shown publicly.</small></p>
+        <label class="check"><input type="checkbox" id="affirm" required><span>This is my real name, I’m 16 or older, I live in or am a citizen of this country, and I haven’t signed before. Ticking this is my signature.</span></label>
+        <label class="check"><input type="checkbox" id="consent" required><span>Store these details to count my signature and present the petition to governments. They won’t be published or sold.</span></label>
+        <label class="check"><input type="checkbox" id="show" name="show"><span>Optional: show my first name and last initial on the leaderboard.</span></label>
+        <p class="acts"><button class="btn" type="submit">Continue</button> <button type="button" class="link" id="returning">I’ve already signed</button></p>
+        <p id="form-msg" class="msg" role="status"></p>
       </form>
+      <div id="verify" hidden>
+        <h3 id="verify-h" tabindex="-1">Confirm it’s you</h3>
+        <p>A signature only counts once it’s tied to a real account.</p>
+        <p><button type="button" class="btn wide" id="google">Continue with Google</button></p>
+        <div id="email-way">
+          <form id="email-form"><label for="email">Or get a code by email</label>
+            <div class="copyrow"><input id="email" type="email" autocomplete="email" maxlength="254" required><button class="btn" id="send-code">Send code</button></div></form>
+          <form id="code-form"><div id="code-row" hidden><label for="code">Code from the email</label>
+            <div class="copyrow"><input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,12}" required><button class="btn" id="check-code">Confirm</button></div></div></form>
+        </div>
+        <p id="not-open" hidden>Signing isn’t open yet. Please come back soon.</p>
+        <p id="verify-msg" class="msg" role="status"></p>
+        <p><button type="button" class="link" id="back">Back</button></p>
+      </div>
       <div id="signed" hidden>
         <h3 id="signed-h" tabindex="-1"></h3><p id="signed-p"></p>
-        <p class="acts"><a class="btn" href="#letter">Write to your representative</a> <button type="button" class="link" id="switch"></button></p>
+        <p class="acts"><a class="btn" id="to-letter" href="#letter">Write to an official</a> <button type="button" class="link" id="switch"></button> <button type="button" class="link" id="withdraw">Withdraw my signature</button></p>
+        <p id="withdraw-sure" hidden>This deletes your signature, score and referral number. <button type="button" class="link" id="withdraw-yes">Delete it</button> <button type="button" class="link" id="withdraw-no">Keep it</button></p>
         <p id="signed-msg" class="msg" role="status"></p>
       </div>
-    </div>
+    </div></div>
   </div>
 </section>
 
 <section class="letter" id="letter" aria-labelledby="let-h">
   <div class="wrap two">
     <div>
-      <h2 id="let-h">Ask your representative to sign</h2>
-      <p>Pick who speaks for you. We write the draft and you send it, from your own email or their contact page. The letter includes a link where they can sign as an official.</p>
+      <h2 id="let-h">Ask your leaders to sign</h2>
+      <p>We write the draft and you send it, from your own email or their official page. The letter includes a link where they can sign as an official.</p>
+      <p><label for="l-country">Nation</label><select id="l-country"></select></p>
+      <p><label for="who">Who to write to</label><select id="who"></select></p>
       <div id="us">
         <p><label for="state">State or territory</label><select id="state"><option value="">Choose one</option></select></p>
-        <p><label for="member">Representative</label><select id="member" disabled><option value="">Choose a state first</option></select></p>
+        <p><label for="member">Senator or representative</label><select id="member" disabled><option value="">Choose a state first</option></select></p>
         <p class="hint">Not sure of your district? <a href="https://www.house.gov/representatives/find-your-representative">Look it up by ZIP code</a>.</p>
       </div>
       <div id="other" hidden>
-        <p><label for="rep-name">Representative’s name</label><input id="rep-name" maxlength="120"></p>
+        <p><label for="rep-name">Their title and name</label><input id="rep-name" maxlength="120"></p>
         <p><label for="rep-email">Their email</label><input id="rep-email" type="email" maxlength="254"></p>
       </div>
     </div>
     <div>
-      <p><label for="body">Your letter</label><textarea id="body" rows="15"></textarea></p>
+      <p><label for="body">Your letter</label><textarea id="body" rows="17"></textarea></p>
       <p class="acts"><button type="button" class="btn" id="copy">Copy letter</button>
         <a class="link" id="open-form" target="_blank" rel="noopener" hidden>Open their contact page</a>
         <a class="link" id="open-mail">Open in my email app</a></p>
@@ -213,17 +272,29 @@
 
 <section class="refer" id="refer" aria-labelledby="ref-h">
   <div class="wrap">
-    <h2 id="ref-h">Bring others and erase more</h2>
-    <p class="intro">Every point erases $1 million of symbolic debt. It’s a scoreboard, not money, and it shows leaders how many people are behind this.</p>
+    <h2 id="ref-h">Bring others and transmute more</h2>
+    <p class="intro">Every point transmutes $1 million of symbolic interest. It’s a scoreboard, not money, and it shows leaders how many people are behind this.</p>
     <div class="score">
-      <div><p class="cap">Symbolic debt you’ve erased</p><div class="fitbox"><span class="num" id="erased">$0</span></div>
+      <div><p class="cap">Symbolic interest you’ve transmuted</p><div class="fitbox"><span class="num" id="erased">$0</span></div>
         <p id="rank"></p></div>
-      <div class="share"><label for="ref-link">Your referral link</label>
-        <div class="copyrow"><input id="ref-link" readonly><button type="button" class="btn" id="ref-copy">Copy</button></div>
+      <div class="share">
+        <div id="ref-make"><h3>Your referral link</h3><p></p><button type="button" class="btn" id="generate">Generate my link</button></div>
+        <div id="ref-have" hidden><h3 id="ref-no"></h3><label for="ref-link">Your referral link</label>
+          <div class="copyrow"><input id="ref-link" readonly><button type="button" class="btn" id="ref-copy">Copy</button></div>
+          <p id="ref-preview">This number is an example. Real numbers start at 1 when the petition opens.</p></div>
         <p id="ref-msg" class="msg" role="status"></p></div>
     </div>
-    <div id="points" class="points"></div>
-    <p class="note">Officials count for the bonus once we’ve checked who they are.</p>
+    <div id="mine" hidden>
+      <h3>What you’ve done</h3>
+      <div id="stats"></div>
+      <ul id="log"></ul>
+      <label class="check"><input type="checkbox" id="show-me"><span>Show my first name and last initial on the leaderboard</span></label>
+      <button type="button" class="link" id="sign-out">Sign out</button>
+    </div>
+    <div class="cols boards">
+      <div><h3>Leaderboard</h3><p id="board-note"></p><ol id="board"></ol></div>
+      <div><h3>How points work</h3><div id="points" class="points"></div><p class="note">Officials count for the bonus once we’ve checked who they are.</p></div>
+    </div>
   </div>
 </section>
 
@@ -250,7 +321,7 @@
       <li>Cooking</li><li>Video games</li><li>Dance</li><li>Street art</li><li>Song</li><li>Film</li><li>Storytelling</li><li>Craft</li><li>Folk sports</li>
     </ul>
     <p class="close">Interest pays whoever already holds the debt. This money lands with cooks, players, artists and the towns that host them.</p>
-    <p class="acts"><a class="btn" href="#petition">Sign the petition</a></p>
+    <p class="acts"><a class="btn" href="#petition" data-sign>Sign the petition</a></p>
   </div>
 </section>
 
@@ -260,9 +331,19 @@
   <details><summary>Why would a creditor nation agree?</summary><p>Because interest that can’t be paid isn’t income. A creditor swaps a promise that may end in default or inflation for market access, customers and an audience it can use now.</p></details>
   <details><summary>Can attention alone cover it?</summary><p>For the largest debts, no. Move the sliders above and you’ll see how many hours it would take. That’s why trade and markets are part of the plan.</p></details>
   <details><summary>Won’t nations just borrow more?</summary><p>They could, and it’s the hardest part of the plan. New lending between members would have to follow the same rule, with no compounding, or the problem comes back. The exact limits are still to be negotiated.</p></details>
+  <details><summary>Is this a legally binding petition?</summary><p>No, and petitions to governments rarely are. They work by showing real people stand behind them. We ask for what official petition sites ask for: <a href="https://www.slaw.ca/2015/06/23/authenticating-electronic-petitions/">your name, a postal code and a confirmed email</a>. Some parliaments only debate petitions made on their own sites, so we’ll start those separately where they’re needed.</p></details>
   <details><summary>Is any government behind this?</summary><p>No. This is an independent proposal. The <a href="https://github.com/dougbutner/web-4/tree/master/Global-Debt-Reset">full plan</a> is public and open to criticism.</p></details>
 </section>
+
+<section class="last" aria-labelledby="last-h">
+  <div class="wrap">
+    <h2 id="last-h">A pretext for war, or for coming together?</h2>
+    <p class="acts"><button type="button" class="btn" data-sign="approve">I approve the plan</button> <button type="button" class="btn ghost" data-sign="interested">I want to learn more</button></p>
+  </div>
+</section>
 </main>
+
+<dialog id="sign-dialog" aria-label="Sign the petition"><button type="button" id="dialog-close" aria-label="Close">×</button><p class="dh">Sign the petition</p><div id="dialog-slot"></div></dialog>
 
 <footer id="sources">
   <div class="wrap">
@@ -281,6 +362,7 @@
     </ol>
     <p>Growth charts show what happens if interest is added to the debt each year and nothing is repaid. They are illustrations, not forecasts. The lines in the ring drawings are decorative and don’t show real loans.</p>
     <p>To show your country first, this page asks <a href="https://country.is/">country.is</a> which country your internet address is in. We don’t keep the answer.</p>
+    <p><span id="officials-source"></span> Members of the US Congress come from the public <a href="https://github.com/unitedstates/congress-legislators">congress-legislators</a> project. Population figures for the signature targets are from the World Bank.</p>
   </div>
 </footer>
 <script type="module" src="js/main.js"></script>

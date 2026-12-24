@@ -1,0 +1,1167 @@
+{
+ "updated": "2026-12-23",
+ "source": "National leaders are checked daily against Wikidata. Finance ministers are from Wikipedia’s list, read November 23, 2026, with Israel updated in December.",
+ "nations": {
+  "US": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Donald Trump",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "site": "https://www.whitehouse.gov/contact",
+    "id": "Q22686",
+    "since": "2025-01-20"
+   },
+   {
+    "role": "minister",
+    "title": "Treasury Secretary",
+    "name": "Scott Bessent",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "CN": [
+   {
+    "role": "head",
+    "title": "Premier",
+    "name": "Li Qiang",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "id": "Q4414390",
+    "since": "2023-03-11",
+    "site": "http://www.gov.cn/premier/index.htm"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Xi Jinping",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q15031",
+    "since": "2013-03-14",
+    "site": "http://english.gov.cn/2013-03/14/content_2353971.htm"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Lan Fo'an",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "JP": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Sanae Takaichi",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "id": "Q1705028",
+    "since": "2025-10-21",
+    "site": "https://www.kantei.go.jp/"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Satsuki Katayama",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "GB": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Andy Burnham",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "site": "https://contact.no10.gov.uk/",
+    "id": "Q269909",
+    "since": "2026-07-20"
+   },
+   {
+    "role": "minister",
+    "title": "Chancellor of the Exchequer",
+    "name": "Rachel Reeves",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "FR": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Sébastien Lecornu",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "id": "Q20089181",
+    "since": "2025-09-09",
+    "site": "https://www.info.gouv.fr/le-premier-ministre"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Emmanuel Macron",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "site": "https://www.elysee.fr/ecrire-au-president-de-la-republique/",
+    "id": "Q3052772",
+    "since": "2017-05-14"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Roland Lescure",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "IT": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Giorgia Meloni",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "id": "Q451791",
+    "since": "2022-10-22",
+    "site": "https://www.governo.it"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Sergio Mattarella",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q3956186",
+    "since": "2015-02-03",
+    "site": "http://www.quirinale.it/"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Giancarlo Giorgetti",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "DE": [
+   {
+    "role": "head",
+    "title": "Chancellor",
+    "name": "Friedrich Merz",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "site": "https://www.bundeskanzler.de/bk-de/service/kontakt",
+    "id": "Q566257",
+    "since": "2025-05-06"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Frank-Walter Steinmeier",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q76658",
+    "since": "2017-03-19",
+    "site": "http://www.bundespraesident.de/"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Lars Klingbeil",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "IN": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Narendra Modi",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "id": "Q1058",
+    "since": "2014-05-26",
+    "site": "http://pmindia.gov.in/"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Droupadi Murmu",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q19901232",
+    "since": "2022-07-25",
+    "site": "https://presidentofindia.gov.in"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Nirmala Sitharaman",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "CA": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Mark Carney",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "id": "Q192533",
+    "since": "2025-03-14",
+    "site": "https://pm.gc.ca"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "François-Philippe Champagne",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "BR": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Luiz Inácio Lula da Silva",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q37181",
+    "since": "2023-01-01",
+    "site": "https://www.gov.br/planalto/"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Dario Durigan",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "ES": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Pedro Sánchez",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "id": "Q6070218",
+    "since": "2018-06-02",
+    "site": "http://www.lamoncloa.gob.es"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Arcadi España",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "MX": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Claudia Sheinbaum",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q5771800",
+    "since": "2024-10-01",
+    "site": "http://presidencia.gob.mx/"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Edgar Amador Zamora",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "SG": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Lawrence Wong",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "site": "https://www.pmo.gov.sg/contact-info/",
+    "id": "Q6504758",
+    "since": "2024-05-15"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Tharman Shanmugaratnam",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "site": "https://www.istana.gov.sg/contact-info/",
+    "id": "Q983752",
+    "since": "2023-09-14"
+   }
+  ],
+  "AU": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Anthony Albanese",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "site": "https://www.pm.gov.au/contact",
+    "id": "Q335697",
+    "since": "2022-05-23"
+   },
+   {
+    "role": "minister",
+    "title": "Treasurer",
+    "name": "Jim Chalmers",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "KR": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Lee Jae Myung",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q12612463",
+    "since": "2025-06-04",
+    "site": "https://www.president.go.kr"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Koo Yun-cheol",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "BE": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Bart De Wever",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "id": "Q336599",
+    "since": "2025-02-03",
+    "site": "https://www.premier.be/"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Jan Jambon",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "PL": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Donald Tusk",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "site": "https://www.gov.pl/web/premier/kontakt-dla-obywateli",
+    "id": "Q946",
+    "since": "2023-12-13"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Karol Nawrocki",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q17704749",
+    "since": "2025-08-06",
+    "site": "http://www.prezydent.pl"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Andrzej Domański",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "NL": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Rob Jetten",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "id": "Q28860866",
+    "since": "2026-02-23",
+    "site": "https://www.government.nl/ministries/ministry-of-general-affairs"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Eelco Heinen",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "ID": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Prabowo Subianto",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q2107268",
+    "since": "2024-10-20",
+    "site": "http://presidenri.go.id"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Purbaya Yudhi Sadewa",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "RU": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Mikhail Mishustin",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "id": "Q4298520",
+    "since": "2020-01-16",
+    "site": "http://premier.gov.ru/"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Vladimir Putin",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q7747",
+    "since": "2012-05-07",
+    "site": "http://en.kremlin.ru"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Anton Siluanov",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "AR": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Javier Milei",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q52395487",
+    "since": "2023-12-10",
+    "site": "https://www.argentina.gob.ar/presidencia"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Luis Caputo",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "IL": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Gadi Eisenkot",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "since": "2026-12-10",
+    "id": "Q796885",
+    "site": "https://www.gov.il/he/departments/prime_ministers_office"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Isaac Herzog",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q983258",
+    "since": "2021-07-07",
+    "site": "https://president.gov.il/en"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Liran Avisar Ben-Horin",
+    "kind": "finance",
+    "checked": "2026-12-23",
+    "since": "2026-12-10"
+   }
+  ],
+  "AT": [
+   {
+    "role": "head",
+    "title": "Chancellor",
+    "name": "Christian Stocker",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "site": "https://www.bundeskanzleramt.gv.at/kontakt.html",
+    "email": "buergerservice@bka.gv.at",
+    "id": "Q64576653",
+    "since": "2025-03-03"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Alexander Van der Bellen",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q78869",
+    "since": "2017-01-26"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Markus Marterbauer",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "SA": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Mohammed bin Salman",
+    "kind": "gov",
+    "checked": "2026-12-21",
+    "since": "2022-09-27"
+   },
+   {
+    "role": "head",
+    "title": "King",
+    "name": "Salman",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q367825",
+    "since": "2015-01-23"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Mohammed Al-Jadaan",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "CH": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Guy Parmelin",
+    "kind": "state",
+    "checked": "2026-12-21",
+    "until": "2026-12-31"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Karin Keller-Sutter",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "GR": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Kyriakos Mitsotakis",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "site": "https://www.primeminister.gr/contact",
+    "id": "Q552751",
+    "since": "2019-06-08"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Konstantinos Tasoulas",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "site": "https://www.presidency.gr/epikoinonia/",
+    "id": "Q20995518",
+    "since": "2025-03-13"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Kyriakos Pierrakakis",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "TR": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Recep Tayyip Erdoğan",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q39259",
+    "since": "2014-08-28",
+    "site": "https://www.tccb.gov.tr/en/"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Mehmet Şimşek",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "TH": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Anutin Charnvirakul",
+    "kind": "gov",
+    "checked": "2026-12-21",
+    "since": "2025-09-07"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Ekniti Nitithanprapas",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "ZA": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Cyril Ramaphosa",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "site": "https://thepresidency.gov.za/contact",
+    "id": "Q1148669",
+    "since": "2018-02-15"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Enoch Godongwana",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "MY": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Anwar Ibrahim",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "site": "https://www.pmo.gov.my/ms/maklumat-perhubungan/",
+    "id": "Q299574",
+    "since": "2022-11-24"
+   }
+  ],
+  "EG": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Mostafa Madbouly",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "id": "Q54901515",
+    "since": "2018-06-14",
+    "site": "https://www.cabinet.gov.eg"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Abdel Fattah el-Sisi",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q307871",
+    "since": "2014-06-08",
+    "site": "https://www.presidency.eg"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Ahmed Kouchouk",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "CO": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Abelardo de la Espriella",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q137204778",
+    "since": "2026-08-07",
+    "site": "http://es.presidencia.gov.co"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Germán Ávila Plazas",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "PT": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Luís Montenegro",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "id": "Q11764394",
+    "since": "2024-04-02",
+    "site": "http://www.portugal.gov.pt"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "António José Seguro",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q1580316",
+    "since": "2026-03-09",
+    "site": "http://www.presidencia.pt"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Joaquim Miranda Sarmento",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "PK": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Shehbaz Sharif",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "id": "Q2096387",
+    "since": "2022-04-11",
+    "site": "http://www.pakistan.gov.pk/"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Asif Ali Zardari",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q57373",
+    "since": "2024-01-01",
+    "site": "http://www.president.gov.pk"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Muhammad Aurangzeb",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "PH": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Bongbong Marcos",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q983324",
+    "since": "2022-06-30",
+    "site": "http://www.president.gov.ph/"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Frederick Go",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "SE": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Ulf Kristersson",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "site": "https://www.regeringen.se/kontakt/",
+    "id": "Q1780398",
+    "since": "2022-10-18"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Elisabeth Svantesson",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "NO": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Jonas Gahr Støre",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "id": "Q467948",
+    "since": "2021-10-14",
+    "site": "http://www.regjeringen.no/en/dep/smk.html?id=875"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Jens Stoltenberg",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "UA": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Serhii Koretskyi",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "site": "https://www.kmu.gov.ua/gromadskosti/kontakti",
+    "id": "Q124101558",
+    "since": "2026-07-16"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Volodymyr Zelenskyy",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q3874799",
+    "since": "2019-05-20",
+    "site": "https://president.gov.ua"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Serhiy Marchenko",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "IE": [
+   {
+    "role": "head",
+    "title": "Taoiseach",
+    "name": "Micheál Martin",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "id": "Q920403",
+    "since": "2025-01-23",
+    "site": "https://www.gov.ie/en/organisation/department-of-the-taoiseach/"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Catherine Connolly",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "site": "https://president.ie/about/contact-us",
+    "email": "info@president.ie",
+    "id": "Q5052598",
+    "since": "2025-11-11"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Simon Harris",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "BD": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Tarique Rahman",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "id": "Q7686199",
+    "since": "2026-02-17"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Mirza Fakhrul Islam Alamgir",
+    "kind": "state",
+    "checked": "2026-12-21"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Amir Khasru Mahmud Chowdhury",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "CL": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "José Antonio Kast",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q5937916",
+    "since": "2026-03-11"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Jorge Quiroz",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "NZ": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Christopher Luxon",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "id": "Q74370310",
+    "since": "2023-11-27",
+    "site": "http://www.primeminister.govt.nz/"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Nicola Willis",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "VN": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Lê Minh Hưng",
+    "kind": "gov",
+    "checked": "2026-12-21",
+    "since": "2026-04-07"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Tô Lâm",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q10831196",
+    "since": "2024-05-22",
+    "site": "http://vpctn.gov.vn/Pages/trangchu.aspx"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Ngô Văn Tuấn",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "NG": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Bola Tinubu",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q3510872",
+    "since": "2023-05-29",
+    "site": "http://www.statehouse.gov.ng/"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Wale Edun",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "PE": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Keiko Fujimori",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q235137",
+    "since": "2026-07-28",
+    "site": "http://www.presidencia.gob.pe/"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Rodolfo Acuña",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "KE": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "William Ruto",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q195725",
+    "since": "2022-09-13",
+    "site": "http://www.statehousekenya.go.ke/"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "John Mbadi",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "LK": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Anura Kumara Dissanayake",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q4777855",
+    "since": "2024-09-23",
+    "site": "https://www.president.gov.lk"
+   }
+  ],
+  "GH": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "John Mahama",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q50678",
+    "since": "2025-01-07",
+    "site": "http://www.presidency.gov.gh"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Cassiel Ato Forson",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "ET": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Abiy Ahmed",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "id": "Q50365049",
+    "since": "2018-04-01"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Taye Atske Selassie",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q124831090",
+    "since": "2024-10-07"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Ahmed Shide",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "LB": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Nawaf Salam",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "id": "Q638463",
+    "since": "2025-02-08",
+    "site": "http://www.pcm.gov.lb"
+   },
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Joseph Aoun",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q29033962",
+    "since": "2025-01-09",
+    "site": "http://www.presidency.gov.lb/"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Yassine Jaber",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "ZM": [
+   {
+    "role": "head",
+    "title": "President",
+    "name": "Hakainde Hichilema",
+    "kind": "state",
+    "checked": "2026-12-23",
+    "id": "Q717185",
+    "since": "2021-08-24"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Situmbeko Musokotwane",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ],
+  "JM": [
+   {
+    "role": "head",
+    "title": "Prime Minister",
+    "name": "Andrew Holness",
+    "kind": "gov",
+    "checked": "2026-12-23",
+    "site": "https://opm.gov.jm/contact-us/",
+    "id": "Q505200"
+   },
+   {
+    "role": "minister",
+    "title": "Finance Minister",
+    "name": "Fayval Williams",
+    "kind": "finance",
+    "checked": "2026-11-23"
+   }
+  ]
+ }
+}

@@ -2,7 +2,7 @@
 
 *This is the short, current version. Chapters 1 to 7 in this folder are the original paper. [AUDIT.md](AUDIT.md) lists what changed and why.*
 
-**Nations keep the debt they owe each other, stop charging compounding interest on it, and repay creditors for the lost interest in attention, trade and business.**
+**We're not erasing the debt. We're transmuting the compounding interest.** Nations keep what they owe each other, stop charging compounding interest on it, and return that value to creditors as attention, trade and business.
 
 ## The problem
 
@@ -11,6 +11,14 @@ The world owes $372 trillion, counting governments, companies and households (II
 Borrowing isn't the problem. The problem starts when interest grows faster than the economy that pays it. From then on the debt outgrows the income behind it unless the government runs large enough surpluses. The US Congressional Budget Office expects US rates to pass growth later this decade, and net interest to rise from $970 billion in 2025 to $2.1 trillion in 2036.
 
 A country in that position can cut spending, raise taxes, inflate its currency or default. Each option moves the loss to someone else and leaves the compounding in place. Unpaid debt has also been a pretext for force, as in the blockade of Venezuela in 1902 and the occupation of the Ruhr in 1923. Several of today's largest debtors and creditors have nuclear weapons.
+
+## What the plan rests on
+
+- **Attention** is the most fundamental currency humans have.
+- **Awareness** is the most enabling concept.
+- **Sovereignty** is the most stabilizing concept.
+
+Human value will continue to exist beyond the invented money system. So the plan returns value that lasts. It should grant wings, not cripple nations.
 
 ## The deal
 
@@ -36,6 +44,16 @@ Example: $100 billion of covered debt at 3% is $3 billion a year. That amount is
 
 Attention alone can't cover the largest debts. At $1 an hour, one year of interest on all US public debt would take about 180 hours from every person on Earth. Trade and markets have to carry part of it.
 
+## How a nation joins
+
+| Level | How a nation reaches it |
+|---|---|
+| 1. **Interested** | Any government official signs the petition, or more than 1,000 people sign for every 10 million who live there |
+| 2. **Exploring** | A minister or central bank governor signs, and the nation studies the plan |
+| 3. **On board** | The head of state or government approves the plan |
+
+An official only counts once their identity is checked.
+
 ## The games
 
 Nations send their best to compete in what the Olympics leaves out: cooking, video games, dance, music, art, craft and folk sports. The games are the most visible source of attention in the system, and the money around them goes to people and host towns.
@@ -55,3 +73,4 @@ Both are ledger entries. They don't have to be blockchain tokens.
 4. How tariff relief for one partner fits World Trade Organization rules, which generally require equal treatment.
 5. Limits on new borrowing, so the problem doesn't return.
 6. What happens when a nation leaves or stops repaying.
+7. Whether level 3 should also need a vote in parliament, since a leader's approval alone can be reversed.
