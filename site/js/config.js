@@ -1,7 +1,7 @@
-// Site settings. While backendUrl is empty the petition runs in preview mode:
+// Site settings. If backendUrl is empty the petition runs in preview mode:
 // nothing leaves the visitor's device and the page says so. backend/README.md has the setup steps.
 export const CONFIG = {
-  backendUrl: '', // the web app address from Apps Script, https://script.google.com/macros/s/.../exec
+  backendUrl: 'https://script.google.com/macros/s/AKfycbz6c4lBfWPG4_CVQouVeEKiLMivF58Dn6ViiDaPDzQjA51djTYUFo2lkw2S3Tirg6wh/exec', // the web app address from Apps Script
   ipLookup: 'https://api.country.is/', // returns {"ip","country"}; set '' to use the time zone only
 };
 
