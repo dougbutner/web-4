@@ -125,6 +125,7 @@ await Promise.all([document.fonts.load('900 40px Anybody'), document.fonts.load(
 ring($('#ring-debt'), { colours: ['#170b14', '#a31d00', '#ffd9cc'], text: '#170b14' });
 ring($('#ring-ties'), { colours: ['#1f3bff', '#ff5fb4', '#f0a800', '#ff4b1f', '#170b14'], text: '#170b14', bow: 0.05, width: 2 });
 fit(world, { max: 330 });
+$('.hero').classList.add('go'); // measured at full weight first, then it thickens from a hairline
 build();
 listeners.push(growth(current), calculator(current));
 showReset(current);
@@ -145,7 +146,7 @@ api.refresh().catch(() => {});
 
 // Feathers fan out from the centre, long to short
 $('#wings').innerHTML = [1, -1].map(side => `<g transform="scale(${side} 1)">` + Array.from({ length: 13 }, (_, i) =>
-  `<rect x="26" y="-15" width="${560 - i * 31}" height="30" rx="15" fill="${['#1f3bff', '#ff9ed2', '#ffc83d'][i % 3]}" transform="rotate(${-34 + i * 5.2})"/>`).reverse().join('') + '</g>').join('');
+  `<rect x="26" y="-15" width="${560 - i * 31}" height="30" rx="15" fill="${['#1f3bff', '#ff9ed2', '#ffc83d'][i % 3]}" style="--a:${-34 + i * 5.2}deg;--i:${i}"/>`).reverse().join('') + '</g>').join('');
 tick();
 setInterval(tick, calm ? 1000 : 60);
 

@@ -7,7 +7,7 @@ export function ring(canvas, { colours, text, width = 1.5, bow = 0.25 }) {
   const n = COUNTRIES.length;
   const threads = [];
   for (let i = 0; i < n; i++) for (const step of [7, 16, 23]) if ((i * step) % 3 !== 1) threads.push([i, (i + step) % n]);
-  let W, H, visible = false, frame = 0;
+  let W, H, visible = false, frame = 0, began = 0;
 
   function size() {
     const d = Math.min(devicePixelRatio || 1, 2);
@@ -21,12 +21,16 @@ export function ring(canvas, { colours, text, width = 1.5, bow = 0.25 }) {
     const at = (i, r) => { const a = i / n * Math.PI * 2 + turn; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r, a]; };
     ctx.clearRect(0, 0, W, H);
     ctx.lineWidth = width;
+    // The first time it's seen, every thread draws itself from one nation to the other
+    const drawn = calm ? 1 : began ? Math.min(1, (now - began) / 2600) : 0, reach = W * 1.1;
+    ctx.setLineDash(drawn < 1 ? [reach * (1 - (1 - drawn) ** 3), reach] : []);
     threads.forEach(([a, b], k) => {
       const [x1, y1] = at(a, R * 0.95), [x2, y2] = at(b, R * 0.95);
       const mx = cx + ((x1 + x2) / 2 - cx) * bow, my = cy + ((y1 + y2) / 2 - cy) * bow;
       ctx.strokeStyle = colours[k % colours.length];
       ctx.globalAlpha = 0.55;
       ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo(mx, my, x2, y2); ctx.stroke();
+      if (drawn < 1) return;
       const p = (t * 0.12 + k * 0.618) % 1, q = 1 - p;
       ctx.globalAlpha = 1; ctx.fillStyle = colours[k % colours.length];
       ctx.beginPath();
@@ -43,5 +47,5 @@ export function ring(canvas, { colours, text, width = 1.5, bow = 0.25 }) {
   }
   const loop = now => { draw(now); frame = visible && !calm ? requestAnimationFrame(loop) : 0; };
   new ResizeObserver(size).observe(canvas);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !frame) loop(performance.now()); }).observe(canvas);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) began ||= performance.now(); if (visible && !frame) loop(performance.now()); }).observe(canvas);
 }

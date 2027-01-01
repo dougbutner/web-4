@@ -1,4 +1,4 @@
-// The pinned section where scrolling moves time forward and the number physically widens.
+// The pinned section where scrolling moves time forward and the number physically widens and thickens.
 import { $, calm, short } from './format.js';
 const YEARS = 50, START = new Date().getFullYear();
 const NS = 'http://www.w3.org/2000/svg';
@@ -14,7 +14,7 @@ export function growth(first) {
 
   function sizeNumber() {
     // Sized so the last year, at the widest setting, fills the row. Never larger than fits when narrow.
-    num.style.fontStretch = '150%';
+    num.style.fontStretch = '150%'; num.style.fontWeight = 900;
     num.textContent = compact(parts(YEARS).total);
     num.style.fontSize = '100px';
     num.style.fontSize = Math.min(200, innerHeight * 0.2, 98 * num.parentElement.clientWidth / num.getBoundingClientRect().width) + 'px';
@@ -46,7 +46,9 @@ export function growth(first) {
   function render() {
     const t = hover ?? year, p = parts(t);
     num.textContent = compact(p.total);
-    num.style.fontStretch = 50 + 100 * t / YEARS + '%';
+    num.style.fontStretch = 75 + 75 * t / YEARS + '%';
+    const thin = W < 600 ? 200 : 100; // a hairline is too faint at phone size
+    num.style.fontWeight = Math.round(thin + (900 - thin) * t / YEARS);
     $('#g-year').textContent = START + Math.round(t);
     $('#k1').textContent = compact(p.base); $('#k2').textContent = compact(p.simple); $('#k3').textContent = compact(p.extra);
     $('#so-far rect', chart)?.setAttribute('width', year / YEARS * W);
