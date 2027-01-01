@@ -563,10 +563,11 @@
    {
     "role": "head",
     "title": "President",
-    "name": "Guy Parmelin",
+    "name": "Ignazio Cassis",
     "kind": "state",
-    "checked": "2026-12-21",
-    "until": "2026-12-31"
+    "checked": "2027-01-01",
+    "until": "2027-12-31",
+    "site": "https://www.eda.admin.ch/en/presidency-2027"
    },
    {
     "role": "minister",
