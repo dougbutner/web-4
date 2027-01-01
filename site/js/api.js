@@ -77,6 +77,9 @@ export async function withdraw() {
   setMe(null);
 }
 
+// ---- The plan for 2028, by email
+export const askForPlan = async email => { if (live) await post('ask_for_plan', { email }); };
+
 // ---- Public numbers
 let sample = false;
 export const isSample = () => sample;

@@ -8,6 +8,7 @@ import { petition } from './petition.js';
 import { letter } from './letter.js';
 import { progress } from './progress.js';
 import { score } from './score.js';
+import { plan } from './plan.js';
 import * as api from './api.js';
 
 const capital = s => s[0].toUpperCase() + s.slice(1);
@@ -137,6 +138,7 @@ const signing = petition(home.code);
 const writeTo = letter(officials);
 listeners.push(progress(current.code, officials, population, writeTo));
 score(signing.needSignature);
+plan();
 const sample = $('#sample');
 sample.hidden = api.live;
 sample.onclick = () => { api.showSample(!api.isSample()); sample.textContent = api.isSample() ? 'Hide sample data' : 'Show sample data'; };

@@ -343,10 +343,36 @@
 </section>
 </main>
 
-<dialog id="sign-dialog" aria-label="Sign the petition"><button type="button" id="dialog-close" aria-label="Close">×</button><p class="dh">Sign the petition</p><div id="dialog-slot"></div></dialog>
+<dialog id="plan" aria-labelledby="plan-h"><button type="button" class="x" data-plan-close aria-label="Close">×</button>
+  <div class="plan">
+    <p class="brand">Global Debt Reset</p>
+    <div id="plan-ask">
+      <p class="pill">Free by email</p>
+      <h2 id="plan-h" tabindex="-1" autofocus>Send me the plan for <em>2028</em></h2>
+      <p class="pledge">My pledge to you: A world with</p>
+      <ul class="pledges"><li>No more debt</li><li>Way more fun</li></ul>
+      <p class="pledge">Here’s how it starts...</p>
+      <form id="plan-form">
+        <input id="plan-email" type="email" aria-label="Your email address" placeholder="you@example.com" autocomplete="email" maxlength="254" required>
+        <button class="btn">Send me the plan</button>
+      </form>
+      <p id="plan-msg" class="msg" role="status"></p>
+      <p class="small">We’ll use your email to send the plan and news about it. Unsubscribe whenever you like.</p>
+      <p><button type="button" class="link" data-plan-close>No thanks, keep reading</button></p>
+    </div>
+    <div id="plan-done" hidden>
+      <h2 id="plan-done-h" tabindex="-1">You’re on the list</h2>
+      <p class="pledge" id="plan-done-p"></p>
+      <p class="pledge" id="plan-next">Next, add your name to the petition.</p>
+      <p class="acts"><button type="button" class="btn" data-plan-close data-sign>Sign the petition</button> <button type="button" class="link" data-plan-close>Keep reading</button></p>
+    </div>
+  </div>
+</dialog>
+<dialog id="sign-dialog" aria-label="Sign the petition"><button type="button" class="x" id="dialog-close" aria-label="Close">×</button><p class="dh">Sign the petition</p><div id="dialog-slot"></div></dialog>
 
 <footer id="sources">
   <div class="wrap">
+    <p class="again"><button type="button" class="link" id="plan-open">Send me the plan for 2028</button></p>
     <h2>Sources</h2>
     <ol>
       <li><a href="https://mlq.ai/news/global-debt-hits-record-372-trillion-as-governments-and-ai-infrastructure-compete-for-capital-iif-says/">World debt, $372 trillion</a>: Institute of International Finance, Global Debt Monitor, third quarter 2026, as reported by Reuters. Covers governments, companies and households. The moving digits since you arrived use its average growth for January to September 2026.</li>

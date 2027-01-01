@@ -4,7 +4,7 @@ Signatures are saved in a private Google Sheet. `Code.gs` is a script attached t
 
 ## Set it up
 
-You need the Sheet with its four tabs (Overview, Signatures, Letters, Settings) and their column headings.
+You need the Sheet with its five tabs (Overview, Signatures, Letters, Plan emails, Settings) and their column headings.
 
 1. Open the Sheet, then **Extensions > Apps Script**. Delete what's in the editor, paste in all of [`Code.gs`](Code.gs), and save.
 2. **Deploy > New deployment**. Click the gear and choose **Web app**. Set "Execute as" to **Me** and "Who has access" to **Anyone**, then **Deploy**.
@@ -26,6 +26,7 @@ Paste the new code, then **Deploy > Manage deployments**, the pencil, **Version:
 
 - **Officials:** someone who says they're an official counts as a citizen until you tick "Checked official" on their row. Contact them through an address on their government's own website first, never one they give you. The page then lists them, their nation's level updates, and whoever referred them gets the bonus. Edits in the Sheet show on the page within two minutes.
 - **Remove a signature:** delete its row.
+- **Plan for 2028:** everyone who asks for it is in the Plan emails tab. Nothing is sent automatically, and the addresses aren't confirmed, so send it through an email service that handles unsubscribes. The page promises people can unsubscribe.
 - **Don't rename** the tabs or column headings. You can move columns and add your own.
 - **Changed the petition wording?** Change `STATEMENT` at the top of the script too.
 
