@@ -24,7 +24,9 @@ a{color:inherit;text-underline-offset:.2em}
 
 .top{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:10px max(20px,4vw);color:var(--bone);background:var(--ink)}
 .brand{font-weight:850;text-decoration:none}
-.top .brand{display:grid;white-space:nowrap}.top .brand span{grid-area:1/1;animation:swap 6s -.5s infinite}.top .brand span+span{animation-delay:-3.5s}
+/* The two names trade places every three seconds. js/main.js keeps every copy in step. */
+.name{display:inline-grid;white-space:nowrap}.name span{grid-area:1/1;animation:swap 6s -.5s infinite}.name span+span{animation-delay:-3.5s}
+p .name{font-family:Anybody,"Arial Black",sans-serif;font-weight:800;font-stretch:88%;line-height:1.2}p .name span+span{font-stretch:106%}
 @keyframes swap{0%,50%,100%{opacity:0}7%,43%{opacity:1}}
 .top nav{display:flex;gap:24px;align-items:center}.top nav a:not(.btn){text-decoration:none;padding-block:10px}.top nav a:not(.btn):hover{text-decoration:underline}
 .top .btn{--btn:var(--fire);--btn-t:var(--ink)}
@@ -228,7 +230,8 @@ html:has(dialog[open]){overflow:hidden}
 
 .questions{padding-block:clamp(72px,12vh,130px)}.questions h2{margin-bottom:32px}
 details{border-top:2px solid var(--ink)}details:last-child{border-bottom:2px solid var(--ink)}
-summary{cursor:pointer;padding:18px 0;font:750 1.25rem Anybody,sans-serif}details p{padding-bottom:22px}
+summary{cursor:pointer;padding:18px 0;font:750 1.25rem Anybody,sans-serif}details p{padding-bottom:22px}.questions .bold{font:850 clamp(1.5rem,3.2vw,2.6rem)/1.1 Anybody,sans-serif;max-width:none}
+#body{transition:height .7s cubic-bezier(.2,.8,.2,1)}
 footer{background:var(--ink);color:#e9d8d1;padding-block:72px;font-size:1rem}footer h2{font-size:2rem;color:var(--bone);margin-bottom:24px}
 footer ol{list-style:decimal;padding-left:1.4em}footer li{margin-top:10px;max-width:80ch;overflow-wrap:anywhere}footer p{margin-top:22px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.top .brand span{animation:none}.top .brand span+span{display:none}.growth{height:auto}.stage{position:static;height:auto;padding-block:80px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.name span{animation:none}.name span+span{display:none}.growth{height:auto}.stage{position:static;height:auto;padding-block:80px}}

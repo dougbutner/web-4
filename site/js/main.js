@@ -146,6 +146,11 @@ sample.onclick = () => { api.showSample(!api.isSample()); sample.textContent = a
 api.start().catch(err => { $('#form-msg').textContent = `Sign-in isn’t working right now: ${err.message}.`; });
 api.refresh().catch(() => {});
 
+// A name inside a closed question only starts fading once it's opened, so put every one on the same clock
+function inStep() { for (const a of document.getAnimations()) if (a.animationName === 'swap') a.startTime = 0; }
+inStep();
+document.addEventListener('animationstart', e => { if (e.animationName === 'swap') inStep(); });
+
 // Feathers fan out from the centre, long to short
 $('#wings').innerHTML = [1, -1].map(side => `<g transform="scale(${side} 1)">` + Array.from({ length: 13 }, (_, i) =>
   `<rect x="26" y="-15" width="${560 - i * 31}" height="30" rx="15" fill="${['#1f3bff', '#ff9ed2', '#ffc83d'][i % 3]}" style="--a:${-34 + i * 5.2}deg;--i:${i}"/>`).reverse().join('') + '</g>').join('');
