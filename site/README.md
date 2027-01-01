@@ -4,9 +4,9 @@ A static page with no build step. To run it: `python3 -m http.server -d site`, t
 
 **Publish:** in the repository's Settings, under Pages, set Source to "GitHub Actions". Each push to `master` that changes the site publishes it. It also republishes daily with fresh data.
 
-## Open the petition
+## The petition
 
-Until this is done the page runs in preview mode, says so, and sends nothing. Signatures are saved in a private Google Sheet. [`backend/README.md`](../backend/README.md) has the setup steps, and how to check officials and remove signatures.
+If `backendUrl` in `js/config.js` is empty, the page runs in preview mode, says so, and sends nothing. Signatures are saved in a private Google Sheet. [`backend/README.md`](../backend/README.md) has the setup steps, and how to check officials and remove signatures.
 
 ## What counts as a signature
 
