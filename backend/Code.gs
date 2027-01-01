@@ -35,6 +35,16 @@ const ACTIONS = {
   google: q => signIn(googleEmail(q.credential), q.form),
   send_code: q => sendCode(q.email),
   check_code: q => signIn(checkCode(q.email, q.code), q.form),
+  // Anyone can ask for the plan for 2028. No account needed, and the answer is the same if they've asked before.
+  ask_for_plan: q => {
+    const email = cleanEmail(q.email), key = emailKey(email);
+    locked(() => {
+      if (rows('Plan emails', 'Email').some(r => emailKey(r.Email) === key)) return;
+      append('Plan emails', { 'Asked at': new Date(), Email: email });
+      SpreadsheetApp.flush();
+    });
+    return null;
+  },
   me: q => progress(account(q.token)),
   update: q => change(q, signer => {
     if (q.stance !== undefined) set(signer, 'Choice', oneOf(q.stance, ['interested', 'approve']));
@@ -329,13 +339,14 @@ function headings(name) {
   return s.getRange(1, 1, 1, s.getLastColumn()).getValues()[0];
 }
 
-function rows(name) {
+/** Rows that have something in the `filled` column. */
+function rows(name, filled = 'Signer ID') {
   const [heads, ...body] = sheet(name).getDataRange().getValues();
   return body.map((cells, i) => {
     const row = { _row: i + 2 };
     heads.forEach((h, c) => { row[h] = cells[c]; });
     return row;
-  }).filter(r => r['Signer ID']);
+  }).filter(r => r[filled]);
 }
 
 const find = key => rows('Signatures').find(r => emailKey(r.Email) === key);
