@@ -202,15 +202,15 @@ html:has(dialog[open]){overflow:hidden}
 #plan .x{position:fixed;top:12px;right:12px;margin:0;float:none;z-index:1}
 .plan{min-height:100%;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,4vh,40px);padding:clamp(20px,4vh,40px) 20px clamp(20px,4vh,48px);text-align:center}
 .plan>div{margin-block:auto;width:100%}.plan p{margin-inline:auto}.plan .brand{font-size:1.25rem}
-.pill{width:max-content;padding:.35em 1.1em;border:2px solid;border-radius:99px;font-weight:600}
 .plan h2{font-size:clamp(2.7rem,min(6.9vw,13vh),7rem);margin-top:clamp(14px,3vh,28px);outline:0}.plan em{font-style:normal;color:var(--cobalt)}
 .pledge{margin-top:clamp(12px,2.6vh,26px);font-size:clamp(1.15rem,1.7vw,1.45rem);font-weight:600}
-.pledges{display:flex;flex-wrap:wrap;justify-content:center;gap:.1em 1.1em;margin-top:.25em;font:850 clamp(1.7rem,min(3.6vw,6vh),3.2rem)/1.1 Anybody,sans-serif;font-stretch:88%}
-.pledges li::before{content:"";display:inline-block;width:.38em;height:.38em;margin-right:.35em;vertical-align:.14em;background:var(--cobalt)}
+.pledges{width:max-content;margin:.25em auto 0;text-align:left;font:850 clamp(1.9rem,min(4.2vw,6.4vh),3.6rem)/1.12 Anybody,sans-serif;font-stretch:88%}
+.pledges li{--c:#c81400}.pledges li+li{--c:var(--cobalt)}.pledges b{font-weight:inherit;color:var(--c)}
+.pledges li::before{content:"";display:inline-block;width:.38em;height:.38em;margin-right:.35em;vertical-align:.14em;background:var(--c)}
 #plan-form{width:min(460px,100%);margin:clamp(12px,2.4vh,22px) auto 0;display:grid;gap:12px}
 #plan-form input{margin:0;min-height:60px;padding-inline:26px;border-radius:99px;font-size:1.1rem}
 #plan-form .btn{--btn:var(--cobalt);justify-content:center;min-height:60px;font-size:1.15rem}
-.small{margin-top:16px!important;font-size:1rem;max-width:44ch}.plan .acts{justify-content:center}
+.small{font-size:.72rem;line-height:1.4;max-width:none}#plan-ask .link{margin-top:10px}.plan .acts{justify-content:center}
 .again{margin:0 0 40px!important}
 
 .share h3{margin-bottom:8px}#ref-make p{margin-bottom:16px}#ref-no{font-size:clamp(1.8rem,4vw,3rem);color:var(--sun)}#ref-preview{font-size:1rem;margin-top:10px}
