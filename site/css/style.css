@@ -228,7 +228,8 @@ html:has(dialog[open]){overflow:hidden}
 
 .questions{padding-block:clamp(72px,12vh,130px)}.questions h2{margin-bottom:32px}
 details{border-top:2px solid var(--ink)}details:last-child{border-bottom:2px solid var(--ink)}
-summary{cursor:pointer;padding:18px 0;font:750 1.25rem Anybody,sans-serif}details p{padding-bottom:22px}
+summary{cursor:pointer;padding:18px 0;font:750 1.25rem Anybody,sans-serif}details p{padding-bottom:22px}.questions .bold{font:850 clamp(1.5rem,3.2vw,2.6rem)/1.1 Anybody,sans-serif;max-width:none}
+#body{transition:height .7s cubic-bezier(.2,.8,.2,1)}
 footer{background:var(--ink);color:#e9d8d1;padding-block:72px;font-size:1rem}footer h2{font-size:2rem;color:var(--bone);margin-bottom:24px}
 footer ol{list-style:decimal;padding-left:1.4em}footer li{margin-top:10px;max-width:80ch;overflow-wrap:anywhere}footer p{margin-top:22px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.top .brand span{animation:none}.top .brand span+span{display:none}.growth{height:auto}.stage{position:static;height:auto;padding-block:80px}}

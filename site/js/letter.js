@@ -13,7 +13,7 @@ export async function copyText(text, field, msg, done) {
 
 export function letter(officials) {
   const nation = $('#l-country'), who = $('#who'), state = $('#state'), pick = $('#member'), body = $('#body'), signer = $('#s-country');
-  let to = null, congress = null, edited = false, chosen = false;
+  let to = null, congress = null, edited = false, chosen = false, open = false;
 
   nation.append(...countryOptions());
   state.append(...Object.entries(STATES).map(([k, v]) => new Option(v, k)));
@@ -63,7 +63,7 @@ If you have a few minutes, I’d like to show you a solution: ${api.home}
 
 Interest compounds on the debts nations owe each other. When it grows faster than an economy, a country can only cut services, raise taxes, inflate its currency or default. Unpaid debt has been used as a pretext for force before.
 
-The Global Debt Reset doesn’t erase the debt. It transmutes the compounding interest between nations into value that lasts: cultural exchange, tariff relief and shared markets.
+The Global Debt Reset doesn’t erase the debt. Nations pay back what they borrowed first, with no more interest on interest. They agree between them how to settle the rest, in money or in value that lasts: trade deals, shared markets and cultural exchange. No more compounding interest is the first step.
 
 This can only happen with leaders like you. I’m reaching out to you personally, ${constituent ? 'as your constituent, hoping you will represent our desire to explore this solution' : `from ${theNation(me?.country || signer.value)}, hoping you will bring this solution to your people`}.
 
@@ -74,9 +74,24 @@ Thank you for your time and your leadership.
 
 ${me?.name || $('#name').value.trim() || '[Your name]'}`;
     }
+    if (open) grow();
     $('#open-mail').href = `mailto:${encodeURIComponent(to.email || '').replace('%40', '@')}?subject=${encodeURIComponent(SUBJECT)}&body=${encodeURIComponent(body.value)}`;
     $('#open-mail').textContent = to.email ? `Email ${to.email}` : 'Open in my email app';
   }
+
+  // Opens the box out to show the whole letter
+  function grow() {
+    const from = body.offsetHeight;
+    body.style.transition = 'none'; body.style.height = '0';
+    const full = body.scrollHeight + body.offsetHeight - body.clientHeight;
+    body.style.height = from + 'px'; body.offsetHeight; // start the animation from the current height
+    body.style.transition = ''; body.style.height = full + 'px';
+  }
+  $('#ask-politician').addEventListener('click', e => {
+    e.preventDefault();
+    open = true; grow(); $('#letter').scrollIntoView(); who.focus({ preventScroll: true });
+  });
+  addEventListener('resize', () => { if (open) grow(); });
 
   body.oninput = () => { edited = true; write(); };
   $('#rep-name').oninput = other; $('#rep-email').oninput = other;

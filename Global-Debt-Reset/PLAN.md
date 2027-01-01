@@ -2,7 +2,7 @@
 
 *This is the short, current version. Chapters 1 to 7 in this folder are the original paper. [AUDIT.md](AUDIT.md) lists what changed and why.*
 
-**We're not erasing the debt. We're transmuting the compounding interest.** Nations keep what they owe each other, stop charging compounding interest on it, and return that value to creditors as attention, trade and business.
+**We're not erasing the debt. We're transmuting the compounding interest.** Nations pay back what they borrowed first, with no more interest on interest. They agree between them how to settle the rest: in money, attention, trade or business.
 
 ## The problem
 
@@ -23,16 +23,20 @@ Human value will continue to exist beyond the invented money system. So the plan
 ## The deal
 
 1. **Freeze.** Participating nations stop compounding interest on what they owe each other, on the same day.
-2. **Repay.** Principal is still owed. Every payment reduces it.
-3. **Repair.** The interest each creditor gives up is measured and repaid through the three channels below. Each nation chooses its mix.
+2. **Repay.** Principal is still owed, and it's paid back first. Every payment reduces it.
+3. **Repair.** Past interest gets a fair value based on the time that has passed, with nothing compounded on top. Each pair of nations agrees whether to settle it in regular currency or through the three channels below.
+
+**New loans.** Members can keep borrowing from each other, but new loans carry no interest in money. Lenders are rewarded with attention, trade and better relations.
+
+**Phasing in.** Joining doesn't bar a nation from its current systems. It phases out borrowing under the old system over 50 years while it ramps up the new one.
 
 The first stage covers debt between nations only. Debt held by a country's own citizens, banks and pension funds is outside it.
 
 ## Measuring the sacrifice
 
-    interest given up in a year = debt covered × the agreed interest rate
+    fair value = debt covered × the agreed interest rate × years passed
 
-Example: $100 billion of covered debt at 3% is $3 billion a year. That amount is a credit. It earns no interest, can't be exchanged for cash, and ends when it is used.
+Example: $100 billion of covered debt at 3% is $3 billion a year, or $30 billion over ten years. Compounded, it would be $34.4 billion. The fair value earns no interest. Whatever isn't paid in currency becomes a credit for the channels below, and ends when it is used.
 
 ## How creditors are repaid
 
@@ -71,6 +75,6 @@ Both are ledger entries. They don't have to be blockchain tokens.
 2. The interest rate used to measure the sacrifice, and the value of an hour of attention.
 3. Who verifies hours and boosts, and how fraud is caught.
 4. How tariff relief for one partner fits World Trade Organization rules, which generally require equal treatment.
-5. Limits on new borrowing, so the problem doesn't return.
+5. Limits on new borrowing, now that it can continue without interest in money.
 6. What happens when a nation leaves or stops repaying.
 7. Whether level 3 should also need a vote in parliament, since a leader's approval alone can be reversed.
