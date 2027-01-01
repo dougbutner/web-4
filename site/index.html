@@ -393,29 +393,61 @@
     <p class="small">We’ll use your email to send the plan and news about it. Unsubscribe whenever you like.</p>
   </div>
 </dialog>
+<dialog id="support" aria-label="Support this movement"><button type="button" class="x" data-support-close aria-label="Close">×</button>
+  <div class="plan">
+    <p class="brand">The Grand Jubilee</p>
+    <div id="sup-give">
+      <h2 tabindex="-1">I am able to help with</h2>
+      <div class="amounts"><button type="button" data-amount="25">$25</button><button type="button" data-amount="50">$50</button><button type="button" data-amount="250">$250</button><button type="button" data-amount="1000">$1,000</button></div>
+      <p><button type="button" class="btn" data-view="sup-sponsor">Become a sponsor</button></p>
+      <p><button type="button" class="link" data-support-close>Not today, keep reading</button></p>
+    </div>
+    <div id="sup-sponsor" hidden>
+      <h2 tabindex="-1">Become a sponsor</h2>
+      <p class="pledge">Your name goes at the bottom of this site.</p>
+      <div class="kinds" role="group" aria-label="Who is sponsoring"><button type="button" data-kind="individual">Individual</button><button type="button" data-kind="organization">Organization</button></div>
+      <div class="packages"><button type="button" data-level="Silver">Silver <b></b></button><button type="button" data-level="Gold">Gold <b></b></button><button type="button" data-level="Diamond">Diamond <b></b></button></div>
+      <p><button type="button" class="link" data-view="sup-give">Give another amount</button></p>
+    </div>
+    <div id="sup-done" hidden>
+      <h2 tabindex="-1">Donations open soon</h2>
+      <p class="pledge"><span id="sup-picked"></span> Thank you. We can’t take donations yet, so you haven’t been charged and we haven’t saved your choice.</p>
+      <p class="acts"><button type="button" class="btn" data-support-close data-sign>Sign the petition</button> <button type="button" class="link" data-support-close>Keep reading</button></p>
+    </div>
+  </div>
+</dialog>
 <dialog id="sign-dialog" aria-label="Sign the petition"><button type="button" class="x" id="dialog-close" aria-label="Close">×</button><p class="dh">Sign the petition</p><div id="dialog-slot"></div></dialog>
 
 <footer id="sources">
   <img class="tex" src="art/fractals/purple-cluster.avif" alt="" decoding="async" loading="lazy">
   <div class="wrap">
-    <p class="again"><button type="button" class="link" id="plan-open">Send me the plan for 2028</button></p>
-    <h2>Sources</h2>
-    <ol>
-      <li><a href="https://mlq.ai/news/global-debt-hits-record-372-trillion-as-governments-and-ai-infrastructure-compete-for-capital-iif-says/">World debt, $372 trillion</a>: Institute of International Finance, Global Debt Monitor, third quarter 2026, as reported by Reuters. Covers governments, companies and households. The moving digits since you arrived use its average growth for January to September 2026.</li>
-      <li><a href="https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny">US debt</a>: US Treasury, Debt to the Penny, <span id="us-date"></span>, carried forward at its recent rate of growth. US interest uses the 3.63% average rate on Treasury debt.</li>
-      <li><a href="https://www.visualcapitalist.com/the-worlds-121-trillion-in-government-debt-by-country/">Other nations’ debt</a>: IMF World Economic Outlook, October 2026, general government gross debt. <a href="https://www.worldometers.info/world-population/population-by-country/">Population</a>: UN estimates for 2026. <a href="https://analysis-atlas.com/research/global-sovereign-debt-fiscal-sustainability/">Interest</a>: 2025 interest divided by debt for the UK, France, Italy, Germany and Spain. Every other nation uses a world average of about 3.1%, so treat its interest as a rough guide.</li>
-      <li><a href="https://www.crfb.org/papers/cbos-february-2026-budget-and-economic-outlook">US outlook</a>: Congressional Budget Office, February 2026, summarised by the Committee for a Responsible Federal Budget.</li>
-      <li><a href="https://unctad.org/publication/world-of-debt">Interest compared with health and education</a>: UN Trade and Development, A World of Debt, 2026.</li>
-      <li><a href="https://lapaasvoice.com/foreign-holdings-of-us-treasuries-hit-9-33-trillion-as-japan-adds-31-billion">Foreign holdings of US debt</a>: US Treasury international capital data, 2026, as reported.</li>
-      <li><a href="https://www.theodorerooseveltcenter.org/encyclopedia/foreign-affairs/venezuela-debt-crisis/">Venezuela, 1902</a>: Theodore Roosevelt Center.</li>
-      <li><a href="https://en.wikipedia.org/wiki/Occupation_of_the_Ruhr">The Ruhr, 1923</a>: Wikipedia.</li>
-      <li><a href="https://summit.sfu.ca/item/17937">Connection to nature</a>: Mackay and Schmitt, 2019.</li>
-      <li><a href="https://pubmed.ncbi.nlm.nih.gov/16737372/">Contact between groups</a>: Pettigrew and Tropp, 2006.</li>
-    </ol>
-    <p>The <a href="https://github.com/dougbutner/web-4/blob/master/Global-Debt-Reset/PLAN.md">full plan</a> is public and open to criticism.</p>
-    <p>Growth charts show what happens if interest is added to the debt each year and nothing is repaid. They are illustrations, not forecasts. The lines in the ring drawings are decorative and don’t show real loans.</p>
-    <p>To show your country first, this page asks <a href="https://country.is/">country.is</a> which country your internet address is in. We don’t keep the answer.</p>
-    <p><span id="officials-source"></span> Members of the US Congress come from the public <a href="https://github.com/unitedstates/congress-legislators">congress-legislators</a> project. Population figures for the signature targets are from the World Bank.</p>
+    <div class="donors">
+      <section aria-labelledby="donors-h"><h2 id="donors-h">Top donors</h2><ul id="donors" hidden></ul>
+        <button type="button" class="link" data-support="individual">Support this movement</button></section>
+      <section aria-labelledby="orgs-h"><h2 id="orgs-h">Top donor organizations</h2><ul id="donor-orgs" hidden></ul>
+        <button type="button" class="link" data-support="organization">Support this movement</button></section>
+    </div>
+    <div class="base">
+      <button type="button" class="link" id="plan-open">Send me the plan for 2028</button>
+      <details id="source-list"><summary>Sources</summary>
+        <ol>
+          <li><a href="https://mlq.ai/news/global-debt-hits-record-372-trillion-as-governments-and-ai-infrastructure-compete-for-capital-iif-says/">World debt, $372 trillion</a>: Institute of International Finance, Global Debt Monitor, third quarter 2026, as reported by Reuters. Covers governments, companies and households. The moving digits since you arrived use its average growth for January to September 2026.</li>
+          <li><a href="https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny">US debt</a>: US Treasury, Debt to the Penny, <span id="us-date"></span>, carried forward at its recent rate of growth. US interest uses the 3.63% average rate on Treasury debt.</li>
+          <li><a href="https://www.visualcapitalist.com/the-worlds-121-trillion-in-government-debt-by-country/">Other nations’ debt</a>: IMF World Economic Outlook, October 2026, general government gross debt. <a href="https://www.worldometers.info/world-population/population-by-country/">Population</a>: UN estimates for 2026. <a href="https://analysis-atlas.com/research/global-sovereign-debt-fiscal-sustainability/">Interest</a>: 2025 interest divided by debt for the UK, France, Italy, Germany and Spain. Every other nation uses a world average of about 3.1%, so treat its interest as a rough guide.</li>
+          <li><a href="https://www.crfb.org/papers/cbos-february-2026-budget-and-economic-outlook">US outlook</a>: Congressional Budget Office, February 2026, summarised by the Committee for a Responsible Federal Budget.</li>
+          <li><a href="https://unctad.org/publication/world-of-debt">Interest compared with health and education</a>: UN Trade and Development, A World of Debt, 2026.</li>
+          <li><a href="https://lapaasvoice.com/foreign-holdings-of-us-treasuries-hit-9-33-trillion-as-japan-adds-31-billion">Foreign holdings of US debt</a>: US Treasury international capital data, 2026, as reported.</li>
+          <li><a href="https://www.theodorerooseveltcenter.org/encyclopedia/foreign-affairs/venezuela-debt-crisis/">Venezuela, 1902</a>: Theodore Roosevelt Center.</li>
+          <li><a href="https://en.wikipedia.org/wiki/Occupation_of_the_Ruhr">The Ruhr, 1923</a>: Wikipedia.</li>
+          <li><a href="https://summit.sfu.ca/item/17937">Connection to nature</a>: Mackay and Schmitt, 2019.</li>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/16737372/">Contact between groups</a>: Pettigrew and Tropp, 2006.</li>
+        </ol>
+        <p>The <a href="https://github.com/dougbutner/web-4/blob/master/Global-Debt-Reset/PLAN.md">full plan</a> is public and open to criticism.</p>
+        <p>Growth charts show what happens if interest is added to the debt each year and nothing is repaid. They are illustrations, not forecasts. The lines in the ring drawings are decorative and don’t show real loans.</p>
+        <p>To show your country first, this page asks <a href="https://country.is/">country.is</a> which country your internet address is in. We don’t keep the answer.</p>
+        <p><span id="officials-source"></span> Members of the US Congress come from the public <a href="https://github.com/unitedstates/congress-legislators">congress-legislators</a> project. Population figures for the signature targets are from the World Bank.</p>
+      </details>
+    </div>
   </div>
 </footer>
 <script type="module" src="js/main.js"></script>

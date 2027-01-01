@@ -12,6 +12,10 @@ If `backendUrl` in `js/config.js` is empty, the page runs in preview mode, says 
 
 One confirmed Google account or email address, a full name, a postal code, a country, a signed statement that these are true, the date, and the version of the wording signed.
 
+## Donors and sponsors
+
+The names at the bottom of the page come from `js/donors.js`. The amounts are in `index.html` and the sponsor packages in `js/support.js`. The support pop-up takes no payments yet: every choice ends at a page that says so.
+
 ## Keep the data current
 
 `python scripts/refresh_data.py` updates everything below, and the daily publish runs it. Add `--check` to see what is out of date without changing anything.

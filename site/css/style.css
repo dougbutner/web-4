@@ -200,9 +200,9 @@ dialog::backdrop{background:#170b14d9}.dh{font:850 1.9rem Anybody,sans-serif;mar
 .x{float:right;width:48px;height:48px;margin:-8px -10px 0 0;border:0;background:none;color:inherit;font-size:2rem;line-height:1;cursor:pointer}
 html:has(dialog[open]){overflow:hidden}
 
-#plan{width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;background:var(--pink);transition:translate .55s cubic-bezier(.2,.8,.2,1)}
-@starting-style{#plan[open]{translate:0 100%}}
-#plan .x{position:fixed;top:12px;right:12px;margin:0;float:none;z-index:1}
+#plan,#support{width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;background:var(--pink);transition:translate .55s cubic-bezier(.2,.8,.2,1)}
+@starting-style{:is(#plan,#support)[open]{translate:0 100%}}
+:is(#plan,#support) .x{position:fixed;top:12px;right:12px;margin:0;float:none;z-index:1}
 .plan{min-height:100%;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,4vh,40px);padding:clamp(20px,4vh,40px) 20px clamp(20px,4vh,48px);text-align:center}
 .plan>div{margin-block:auto;width:100%}.plan p{margin-inline:auto}.plan .brand{font-size:1.25rem}
 .plan h2{font-size:clamp(2.7rem,min(6.9vw,13vh),7rem);margin-top:clamp(14px,3vh,28px);outline:0}.plan em{font-style:normal;color:var(--cobalt)}
@@ -214,7 +214,24 @@ html:has(dialog[open]){overflow:hidden}
 #plan-form input{margin:0;min-height:60px;padding-inline:26px;border-radius:99px;font-size:1.1rem}
 #plan-form .btn{--btn:var(--cobalt);justify-content:center;min-height:60px;font-size:1.15rem}
 .small{font-size:.72rem;line-height:1.4;max-width:none}#plan-ask .link{margin-top:10px}.plan .acts{justify-content:center}
-.again{margin:0 0 40px!important}
+
+/* "I am able to help with": the bigger the gift, the bolder the number */
+#support{background:var(--cobalt);color:#fff}#support .btn{--btn:var(--pink);--btn-t:var(--ink)}#support .plan>div>p{margin-top:clamp(14px,3vh,28px)}
+#support .pledge{max-width:46ch;text-wrap:balance}
+.amounts,.packages{display:grid;gap:clamp(8px,1vw,14px);width:min(1240px,100%);margin:clamp(20px,4.5vh,48px) auto 0}
+.amounts{grid-template-columns:3fr 3fr 4fr 5.4fr}.packages{grid-template-columns:repeat(3,1fr);width:min(1040px,100%)}
+.amounts button,.packages button{border:0;padding:0 .2em;cursor:pointer;color:var(--ink);background:var(--sun);font-family:Anybody,"Arial Black",sans-serif;transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s}
+.amounts button{height:clamp(110px,30vh,300px);font-size:clamp(2.6rem,6vw,6.2rem);font-stretch:80%;letter-spacing:-.03em;font-weight:300}
+.amounts button+button{font-weight:480}.amounts button+button+button{font-weight:700}.amounts button+button+button+button{font-weight:900}
+:is(.amounts,.packages) button:hover{transform:translateY(-6px)}.amounts button:hover{background:var(--pink)}
+.packages button{height:clamp(120px,28vh,260px);font-size:clamp(1.15rem,2vw,1.7rem);font-weight:700}
+.packages b{display:block;margin-top:.1em;font-size:clamp(2.2rem,5.4vw,5rem);font-weight:850;font-stretch:80%;letter-spacing:-.03em;line-height:1.05}
+[data-level=Silver]{background:linear-gradient(125deg,#b9c0cc,#f4f6fa 42%,#c9cfd9 58%,#e9edf3)!important}
+[data-level=Gold]{background:linear-gradient(125deg,#f0a91b,#ffe08a 42%,#f7b733 58%,#ffd35c)!important}
+[data-level=Diamond]{background:linear-gradient(125deg,#9fe3ff,#fff 30%,#ffc9ea 52%,#fff 68%,#b9d2ff)!important}
+.kinds{display:inline-flex;margin-top:clamp(14px,3vh,28px);border:2px solid #fff;border-radius:99px}
+.kinds button{min-height:48px;padding:0 1.3em;border:0;border-radius:99px;background:none;color:#fff;font:650 1.05rem Hanken,sans-serif;cursor:pointer}.kinds [aria-pressed=true]{background:#fff;color:var(--cobalt)}
+@media(max-width:700px){.amounts{grid-template-columns:3fr 4fr}.amounts button{height:clamp(96px,19vh,170px);font-size:clamp(2.6rem,15vw,5rem)}.packages{grid-template-columns:1fr}.packages button{height:auto;min-height:88px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-size:1.35rem}.packages b{margin:0;font-size:2.7rem}}
 
 .share h3{margin-bottom:8px}#ref-make p{margin-bottom:16px}#ref-no{font-size:clamp(1.8rem,4vw,3rem);color:var(--sun)}#ref-preview{font-size:1rem;margin-top:10px}
 #mine{margin-top:56px;padding:clamp(22px,4vw,44px);background:#fff;color:var(--ink)}
@@ -231,6 +248,11 @@ html:has(dialog[open]){overflow:hidden}
 details{border-top:2px solid var(--ink)}details:last-child{border-bottom:2px solid var(--ink)}
 summary{cursor:pointer;padding:18px 0;font:750 1.25rem Anybody,sans-serif}details p{padding-bottom:22px}.questions .bold{font:850 clamp(1.5rem,3.2vw,2.6rem)/1.1 Anybody,sans-serif;max-width:none}
 #body{transition:height .7s cubic-bezier(.2,.8,.2,1)}
-footer{background:var(--ink);color:#e9d8d1;padding-block:72px;font-size:1rem}footer h2{font-size:2rem;color:var(--bone);margin-bottom:24px}
-footer ol{list-style:decimal;padding-left:1.4em}footer li{margin-top:10px;max-width:80ch;overflow-wrap:anywhere}footer p{margin-top:22px}
+footer{background:var(--ink);color:#e9d8d1;padding-block:clamp(56px,9vh,96px) 28px;font-size:1rem}footer h2{font-size:clamp(1.9rem,3.6vw,3.2rem);color:var(--bone)}
+.donors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:48px 5vw}.donors .link{margin-top:8px;padding-inline:0;font-size:.95rem}
+.donors ul{margin-top:20px;font:750 1.35rem/1.3 Anybody,sans-serif;color:var(--bone)}.donors li{display:flex;justify-content:space-between;gap:20px;margin-top:10px}.donors li span{font:500 1rem/1.8 Hanken,sans-serif;color:var(--sun)}
+/* The plan link and the sources share the last line. Opened, the sources run down from it. */
+.base{display:grid;margin-top:clamp(56px,10vh,110px)}.base>*{grid-area:1/1}.base>.link{justify-self:start;align-self:start;z-index:1;padding-inline:0}
+#source-list{border:0}#source-list summary{width:max-content;margin-left:auto;padding:0;font:600 1.05rem/44px Hanken,sans-serif}
+#source-list ol{margin:20px 0 0 auto;list-style:decimal;padding-left:1.4em}#source-list>*{max-width:80ch}#source-list li{margin-top:10px;overflow-wrap:anywhere}#source-list li:focus{outline:2px solid var(--sun);outline-offset:6px}#source-list p{margin:22px 0 0 auto;padding:0}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.name span{animation:none}.name span+span{display:none}.growth{height:auto}.stage{position:static;height:auto;padding-block:80px}}
