@@ -5,7 +5,10 @@ export function calculator(first) {
   let c = first;
   const mix = [0, 1, 2].map(i => $('#m' + i)), hour = $('#hour');
   const time = h => h >= 1.5 ? `${h.toFixed(h < 10 ? 1 : 0)} hours` : `${Math.max(1, Math.round(h * 60))} minutes`;
+  // Each slider's label and value start as a hairline and get bolder as it moves up
+  const weigh = input => { input.parentElement.style.setProperty('--w', Math.round(150 + 750 * (input.value - input.min) / (input.max - input.min))); };
   function render() {
+    [...mix, hour].forEach(weigh);
     const interest = c.debt * c.rate / 100;
     const raw = mix.map(m => +m.value), sum = raw.reduce((a, b) => a + b) || 1;
     const share = raw.map(v => v / sum), pct = share.map(s => Math.round(s * 100));

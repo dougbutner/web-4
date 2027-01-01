@@ -26,3 +26,7 @@ One confirmed Google account or email address, a full name, a postal code, a cou
 The script replaces a head of state or government only when Wikidata shows someone who recently took office. It prints `check by hand` for anything it isn't sure about, and those lines appear in the publish log. Finance ministers have no reliable open source, so check them by hand every couple of months.
 
 Country debt is in `js/countries.js` and the world total is in `index.html` and `js/main.js`; update those by hand. Points are in `js/config.js` and `backend/Code.gs`, which must match, and so must the level rules.
+
+## Art and motion
+
+`art/` holds round crops of four of Douglas's Illustrator patterns, tinted to match each section. `css/motion.css` places and animates them using the page's scroll position, with no library. With reduced motion turned on, or in a browser without scroll-driven animation, the page shows the finished state.

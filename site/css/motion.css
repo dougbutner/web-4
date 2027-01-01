@@ -1,0 +1,47 @@
+/* The line art, and the motion that carries it. Everything here is decoration: the page reads the same without it.
+   Movement is tied to scrolling in CSS, so the browser runs it without any script. Without support, or with reduced motion, you see the finished state. */
+.art{position:absolute;z-index:-1;aspect-ratio:1;pointer-events:none}
+.art img,.orb img{position:absolute;inset:0;width:100%;height:100%}
+.orb{position:relative}.orb canvas{position:relative;display:block;width:100%;aspect-ratio:1}
+.stage,.reset,.progress{position:relative;isolation:isolate;overflow:clip}.growth .stage{position:sticky}
+
+@media(max-width:760px){.hero .orb{position:relative}}
+.hero .orb img{inset:7%;width:86%;height:86%;opacity:.13}
+.stage .art{width:min(120vh,110vw);right:-12vw;top:50%;margin-top:calc(min(120vh,110vw)/-2);opacity:.2}
+.reset .art{width:min(1100px,125vw);right:max(-340px,-45vw);top:-6vw;opacity:.13}
+.progress .art{width:min(820px,120vw);right:max(-220px,-40vw);top:-160px;opacity:.14}
+.ties .orb img{inset:7%;width:86%;height:86%;opacity:.32}
+#fun-h span{display:inline-block;transform-origin:50% 88%}
+#wings rect{transform:rotate(var(--a))}
+.big .num{letter-spacing:-.01em}
+
+@keyframes turn{to{rotate:360deg}}
+@keyframes thicken{from{font-weight:100}}
+@keyframes compound{from{scale:.12;rotate:-50deg;opacity:0}30%{opacity:1}}
+@keyframes untie{from{rotate:52deg;scale:1.28}}
+@keyframes untie-back{from{rotate:-34deg;scale:.82}}
+@keyframes bloom{from{scale:.08;rotate:-120deg;opacity:0}}
+@keyframes third{from{rotate:-60deg}to{rotate:60deg}}
+@keyframes unfold{from{transform:rotate(30deg) scaleX(.22)}}
+@keyframes inflate{0%{transform:scale(1.12,.04)}55%{transform:scale(.9,1.16)}78%{transform:scale(1.05,.95)}100%{transform:none}}
+
+@media(prefers-reduced-motion:no-preference){
+  .hero .orb img{animation:turn 320s linear infinite reverse}
+  .hero.go #world,.hero.go .punch{animation:thicken 1.7s cubic-bezier(.5,0,.1,1) both}.hero.go .punch{animation-delay:.5s}
+
+  @supports(animation-timeline:view()){
+    .growth,.reset,.progress,.wings,.ties .orb,#fun-h,.s4{view-timeline:--here block}
+    .stage .art img,.reset .art img,.progress .art img,.ties .orb img,#wings rect,#fun-h span,.s4 .fig{animation:1s linear both;animation-timeline:--here}
+    .stage .art img{animation-name:compound;animation-range:contain 0% contain 88%}
+    .reset .art img{animation-name:untie;animation-range:entry 10% cover 52%}.reset .art img+img{animation-name:untie-back}
+    .progress .art img{animation-name:third;animation-range:cover}
+    .ties .orb img{animation-name:bloom;animation-timing-function:cubic-bezier(.2,.7,.2,1);animation-range:entry 15% cover 50%}
+    #wings rect{animation-name:unfold;animation-timing-function:cubic-bezier(.3,0,.2,1);animation-range:entry calc(45% + var(--i)*3%) cover calc(40% + var(--i)*1.2%)}
+    #fun-h span{animation-name:inflate;animation-range:entry calc(15% + var(--i)*14%) cover calc(38% + var(--i)*5%)}
+    .s4 .fig{animation-name:thicken;animation-range:entry 20% cover 50%}
+  }
+}
+
+/* Slider labels and values start thin and get bolder as the slider moves up */
+.slide :is(label,output){font-weight:var(--w,650)}
+@media(max-width:440px){.slide:last-child label{min-height:2lh;align-content:end}} /* room for the bold version, so the slider doesn't jump mid-drag */
