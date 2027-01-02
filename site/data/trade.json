@@ -1,0 +1,129 @@
+{
+  "checked": "2027-01-01",
+  "measures": [
+    {
+      "big": "12.5%",
+      "name": "US tariff on Japan",
+      "now": "Most Japanese goods have paid at least 12.5% to enter the United States since July 24, 2026.",
+      "sources": [
+        [
+          "Global Trade Alert",
+          "https://globaltradealert.org/blog/forced-labour-section-301-final-action"
+        ],
+        [
+          "US Treasury",
+          "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.html"
+        ]
+      ],
+      "title": "Waive it, and count it",
+      "plan": "Holders in Japan own $1.09 trillion of US debt, which earns about $40 billion a year. The US could drop this tariff, and every dollar it no longer collects would count against the interest Japan gives up. On a $10,000 shipment, that’s $1,250.",
+      "guard": "The credit ends when it equals the interest given up."
+    },
+    {
+      "big": "50%",
+      "name": "US tariff and import ban on Canada",
+      "now": "Listed Canadian goods, including dairy and furniture, have paid an extra 50% since August 22, 2026. Since September 29, some can’t enter at all, including beer, wine, whey and large motorcycles.",
+      "sources": [
+        [
+          "GHY",
+          "https://www.ghy.com/trade-compliance/us-imposes-50-section-338-tariffs-on-canadian-imports-dairy-alcoholic-beverages-and-motor-vehicles/"
+        ],
+        [
+          "Norton Rose Fulbright",
+          "https://www.nortonrosefulbright.com/en/knowledge/publications/8a7d16d5/smoke-or-fire-the-us-proclaims-potential-50-tariffs-on-a-wide-range-of-canadian-goods"
+        ],
+        [
+          "US Treasury",
+          "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.html"
+        ]
+      ],
+      "title": "Lift the ban, then the tariff",
+      "plan": "Holders in Canada own $430 billion of US debt, which earns about $16 billion a year. The US could let the banned goods back in, then drop the extra 50%. The tariff spared on what Canada sells would count against the interest Canada gives up.",
+      "guard": "Only real sales count. A banned product earns no credit until it’s being sold again."
+    },
+    {
+      "big": "Denied",
+      "name": "US block on AI chips for China",
+      "now": "Congress passed a law on December 21, 2026 that makes the US refuse every license to sell its most powerful AI chips to China. It was due to take effect on January 1, 2027, without the president’s signature.",
+      "sources": [
+        [
+          "Troutman Pepper Locke",
+          "https://www.troutman.com/insights/the-export-controls-modernization-act-is-not-just-a-chip-law-quadrupled-penalties-a-10-year-look-back-and-new-remote-access-authority/"
+        ],
+        [
+          "Asia Times",
+          "https://asiatimes.com/2026/12/us-china-trade-truce-extension-dispels-fears-of-rare-earth-ban/"
+        ],
+        [
+          "US Treasury",
+          "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.html"
+        ]
+      ],
+      "title": "Narrow the block, and count the access",
+      "plan": "Holders in mainland China own $559 billion of US debt, which earns about $20 billion a year. The two nations could agree on chips for hospitals, schools and science that may be sold under inspection. That access would count against the interest China gives up. In return, China could end the rare earth controls it has only paused until July 10, 2027.",
+      "guard": "Each nation still decides what it holds back for its own security. Whatever stays blocked earns nothing."
+    },
+    {
+      "big": "11.7%",
+      "name": "China’s duty on European dairy",
+      "now": "Certain cheeses and rich creams from the European Union pay an extra 7.4% to 11.7% to enter China, for five years from February 13, 2026. The EU opened a World Trade Organization dispute over it on December 21.",
+      "sources": [
+        [
+          "European Commission",
+          "https://policy.trade.ec.europa.eu/news/commission-launches-wto-dispute-against-chinas-imposition-definitive-countervailing-duties-dairy-2026-12-21_en"
+        ],
+        [
+          "Aju Press",
+          "https://www.ajupress.com/view/20261222024759527"
+        ]
+      ],
+      "title": "Settle it in the same deal as the debt",
+      "plan": "China could waive the duty for the European nations it has debts with. Where China owes them, the duty it no longer collects counts against their interest. Where they owe China, their farmers sell more, and that income helps pay back what was borrowed.",
+      "guard": "China says the duty offsets European farm subsidies, so those subsidies go into the same agreement."
+    },
+    {
+      "big": "Closed",
+      "name": "India and Pakistan’s trade bans",
+      "now": "Pakistan suspended all trade with India on April 24, 2025, and India banned all goods from Pakistan that May. In November 2026 the two were still formally not trading. Medicines and chemicals made up 96% of what Pakistan still bought.",
+      "sources": [
+        [
+          "Al Jazeera",
+          "https://www.aljazeera.com/news/2026/11/11/how-are-pakistans-imports-from-india-growing-again-despite-tensions"
+        ],
+        [
+          "All India Radio",
+          "https://www.newsonair.gov.in/india-bans-direct-or-indirect-imports-from-pakistan-with-immediate-effect"
+        ]
+      ],
+      "title": "Reopen it one product at a time",
+      "plan": "Both could start with what already crosses, such as medicine, then add food and textiles through the shared platform. Any interest between them could be settled by the businesses each side boosts. Where there’s none to settle, both still gain a market next door.",
+      "guard": "Either side can pause for its security, for a fixed time and with a public reason."
+    },
+    {
+      "big": "1962",
+      "name": "US embargo on Cuba",
+      "now": "The US has barred most trade with Cuba since February 1962, and tightened its rules again on September 30, 2026. On December 28 US forces struck Cuba, and Cuba cut diplomatic ties.",
+      "sources": [
+        [
+          "Holland & Knight",
+          "https://www.hklaw.com/en/insights/publications/2026/10/ofac-issues-new-cuba-sanctions-program-and-amends-the-cacr"
+        ],
+        [
+          "Cuba Invest",
+          "https://cuba-invest.com/en/cuba-embargo/"
+        ],
+        [
+          "House of Commons Library",
+          "https://commonslibrary.parliament.uk/research-briefings/cbp-12428/"
+        ],
+        [
+          "US Department of Justice",
+          "https://www.justice.gov/fcsc/claims-against-cuba"
+        ]
+      ],
+      "title": "Settle the old claims, lift the embargo",
+      "plan": "The US has certified $1.9 billion in claims against Cuba that were never settled. Once the two are talking again, Cuba could settle them through trade and an open door for US businesses, with nothing compounded. The US would lift part of the embargo as each part is settled.",
+      "guard": "The claims belong to US companies and citizens, so they’d have to agree. The embargo is written into US law, so Congress would too."
+    }
+  ]
+}

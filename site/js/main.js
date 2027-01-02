@@ -5,10 +5,12 @@ import { ring } from './ring.js';
 import { growth } from './growth.js';
 import { calculator } from './calculator.js';
 import { war } from './war.js';
+import { fun } from './fun.js';
 import { petition } from './petition.js';
 import { letter } from './letter.js';
 import { progress } from './progress.js';
 import { score } from './score.js';
+import { trade } from './trade.js';
 import { plan } from './plan.js';
 import { support, sources } from './support.js';
 import * as api from './api.js';
@@ -133,7 +135,8 @@ build();
 listeners.push(growth(current), calculator(current));
 showReset(current);
 const load = (file, empty) => fetch('data/' + file).then(r => r.ok ? r.json() : empty).catch(() => empty);
-const [officials, population] = await Promise.all([load('officials.json', { updated: '', source: '', nations: {} }), load('population.json', {})]);
+const [officials, population, barriers] = await Promise.all([load('officials.json', { updated: '', source: '', nations: {} }), load('population.json', {}), load('trade.json', { measures: [] })]);
+trade(barriers);
 // Leave out anyone whose fixed term has ended, until the file is updated
 for (const code in officials.nations) officials.nations[code] = officials.nations[code].filter(o => !o.until || o.until >= new Date().toISOString().slice(0, 10));
 $('#officials-source').textContent = officials.source;
@@ -156,6 +159,7 @@ inStep();
 document.addEventListener('animationstart', e => { if (e.animationName === 'swap') inStep(); });
 
 war();
+fun();
 
 // Feathers fan out from the centre, long to short
 $('#wings').innerHTML = [1, -1].map(side => `<g transform="scale(${side} 1)">` + Array.from({ length: 13 }, (_, i) =>
