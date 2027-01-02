@@ -26,8 +26,11 @@ The names at the bottom of the page come from `js/donors.js`. The amounts are in
 | `data/congress.json` | Members of the US Congress and their contact pages |
 | `data/officials.json` | Heads of state and government, from Wikidata, and finance ministers, by hand |
 | `data/population.json` | Populations, used for the signature targets |
+| `data/trade.json` | The tariffs, bans and embargoes under "Specific examples", by hand |
 
 The script replaces a head of state or government only when Wikidata shows someone who recently took office. It prints `check by hand` for anything it isn't sure about, and those lines appear in the publish log. Finance ministers have no reliable open source, so check them by hand every couple of months.
+
+The script doesn't touch `data/trade.json`. Trade rules can change within days, so check each measure against its sources every couple of weeks, then set `checked` to that day, which the page shows. The interest figures there are each nation's [holdings of US debt](https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.html) times the average rate on Treasury debt.
 
 Country debt is in `js/countries.js` and the world total is in `index.html` and `js/main.js`; update those by hand. Points are in `js/config.js` and `backend/Code.gs`, which must match, and so must the level rules.
 
