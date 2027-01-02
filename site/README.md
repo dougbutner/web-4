@@ -36,18 +36,20 @@ Country debt is in `js/countries.js` and the world total is in `index.html` and 
 
 ## The daily news check
 
-Every day, `.github/workflows/trade-news.yml` runs `scripts/check_trade.py`. Claude opens each example's sources, searches the news, and decides whether the example is still true. If one isn't, the workflow opens a pull request with the new text, the reason and a quote from the source. Merging it publishes the change. Closing it turns the change down, and it isn't suggested again for 60 days unless something new happens.
+Every day, `.github/workflows/trade-news.yml` runs `scripts/check_trade.py`. It reads each example's sources and the latest trade stories from news and government feeds, then asks Gemini once whether each example is still true. If one isn't, the workflow opens a pull request with the new text, the reason and a quote from the source. Merging it publishes the change. Closing it turns the change down, and it isn't suggested again for 60 days unless something new happens.
 
-A change is thrown out if its quote isn't on the page it cites, or if it lists a source Claude didn't open. That catches invented facts, but not a misleading page, so read the quote before you merge.
+A change is thrown out if its quote isn't on the page it cites, or if it lists a source that wasn't read. That catches invented facts, but not a misleading page, so read the quote before you merge.
+
+It makes one call a day to `gemini-4-hydrogen`, which is [free of charge](https://ai.google.dev/gemini-api/docs/pricing) on Gemini's free tier. Google may use what's sent on the free tier to improve its products. Only public news and the examples are sent.
 
 To turn it on:
 
-1. Create a key at [platform.claude.com](https://platform.claude.com/settings/keys), and add a payment method and a monthly spend limit there. This is billed separately from a Claude subscription.
-2. In the repository, open Settings > Secrets and variables > Actions, choose New repository secret, name it `ANTHROPIC_API_KEY` and paste the key.
+1. Create a key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey), in a Google project that has no billing account. Google charges for the same calls in a project that has one.
+2. In the repository, open Settings > Secrets and variables > Actions, choose New repository secret, name it `GEMINI_API_KEY` and paste the key.
 3. In Settings > Actions > General, under Workflow permissions, tick "Allow GitHub Actions to create and approve pull requests".
-4. Under Actions > Check trade news, choose Run workflow to try it. The log shows what the run cost.
+4. Under Actions > Check trade news, choose Run workflow to try it.
 
-Until the key is added, the workflow does nothing. To stop it, disable it on that same page.
+Until the key is added, the workflow does nothing. To stop it, disable it on that same page. To run the check on your own computer, put `GEMINI_API_KEY=` and the key in a file named `.env` at the top of the repository, which git ignores, then run `python3 scripts/check_trade.py summary.md`. The news sites it reads are listed in `FEEDS` in the script.
 
 ## Art and motion
 

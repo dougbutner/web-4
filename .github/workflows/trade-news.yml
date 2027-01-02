@@ -20,10 +20,10 @@ jobs:
     steps:
       - id: key
         env:
-          KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           if [ -n "$KEY" ]; then echo "set=yes" >> "$GITHUB_OUTPUT"
-          else echo "::warning::Add the ANTHROPIC_API_KEY secret to turn on the daily news check."; fi
+          else echo "::warning::Add the GEMINI_API_KEY secret to turn on the daily news check."; fi
       - if: steps.key.outputs.set
         uses: actions/checkout@v7
         with:
@@ -47,11 +47,9 @@ jobs:
             --jq '.[] | select((.isCrossRepository | not) and .mergedAt == null and (.closedAt | fromdate) > now - 60 * 86400) | .body' > "$RUNNER_TEMP/declined.md"
       - if: steps.key.outputs.set
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GH_TOKEN: ''
-        run: |
-          pip install --quiet anthropic==2.25.0
-          python scripts/check_trade.py "$RUNNER_TEMP/summary.md" "$RUNNER_TEMP/declined.md"
+        run: python3 scripts/check_trade.py "$RUNNER_TEMP/summary.md" "$RUNNER_TEMP/declined.md"
       - if: steps.key.outputs.set
         env:
           NUMBER: ${{ steps.pr.outputs.number }}
