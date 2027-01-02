@@ -35,4 +35,6 @@ Country debt is in `js/countries.js` and the world total is in `index.html` and 
 
 `art/fractals/` holds 1200px copies of Douglas's fractals, shown at 20% opacity on a few colorful sections: the opening, War, the reset and the closing question. Keep it to a few, and never put them on two sections in a row. Their black or white backgrounds are made transparent so the section's own color shows through. Change the strength for the whole site in the `.tex` rule in `css/motion.css`.
 
+"Fun" holds in place and, after two thirds of its scroll, stacks into Financial, Unifying, Network. `js/fun.js` draws it from letter outlines taken from the page's own font, so changing those words means extracting new outlines.
+
 `art/` holds round crops of four of Douglas's Illustrator patterns, tinted to match each section. `css/motion.css` places and animates them using the page's scroll position, with no library. With reduced motion turned on, or in a browser without scroll-driven animation, the page shows the finished state.

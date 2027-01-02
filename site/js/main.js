@@ -5,6 +5,7 @@ import { ring } from './ring.js';
 import { growth } from './growth.js';
 import { calculator } from './calculator.js';
 import { war } from './war.js';
+import { fun } from './fun.js';
 import { petition } from './petition.js';
 import { letter } from './letter.js';
 import { progress } from './progress.js';
@@ -156,6 +157,7 @@ inStep();
 document.addEventListener('animationstart', e => { if (e.animationName === 'swap') inStep(); });
 
 war();
+fun();
 
 // Feathers fan out from the centre, long to short
 $('#wings').innerHTML = [1, -1].map(side => `<g transform="scale(${side} 1)">` + Array.from({ length: 13 }, (_, i) =>

@@ -162,10 +162,9 @@ small{display:block;margin-top:6px;font-size:.95rem}
 .events li:nth-child(3n+1){font-stretch:60%;color:var(--cobalt)}.events li:nth-child(3n+2){font-stretch:130%}.events li:nth-child(3n){font-stretch:88%;color:#b3200a}
 .close{font-size:1.25rem;font-weight:600;margin-top:44px}
 
-.fun{background:var(--pink);padding-block:clamp(56px,10vh,110px) clamp(72px,13vh,140px)}
-.fun h2.fig{font-size:clamp(7rem,33vw,30rem);font-weight:900;font-stretch:120%;line-height:.86;margin-left:-.02em}
+.fun{background:var(--pink);padding-bottom:clamp(72px,13vh,140px)}
 .fun h3{margin-bottom:.5em}
-.truths{margin:clamp(48px,9vh,96px) 0 0;display:grid;gap:clamp(18px,3vh,34px)}
+.truths{margin:0;display:grid;gap:clamp(18px,3vh,34px)}
 .truths div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:4px 4vw;align-items:end}
 .truths dt{font:900 clamp(2.6rem,8.4vw,7.6rem)/.9 Anybody,sans-serif;letter-spacing:-.02em}
 .truths div:nth-child(1) dt{font-stretch:62%;color:var(--cobalt)}.truths div:nth-child(2) dt{font-stretch:78%}.truths div:nth-child(3) dt{font-stretch:58%;color:#b3200a}
