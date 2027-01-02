@@ -13,6 +13,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -198,6 +199,7 @@ def choose(data, items):
 
 def gather(data):
     """Reads the examples' sources and the news. Returns {address: text}, and the sources that couldn't be read."""
+    print("Reading the sources and the news.")
     sources = list(dict.fromkeys(plain_url(url) for m in data["measures"] for _, url in m["sources"]))
     news = [i["url"] for i in choose(data, headlines()) if i["url"] not in sources]
     with ThreadPoolExecutor(8) as pool:
@@ -223,15 +225,32 @@ def ask(data, declined, pages, missing):
         "systemInstruction": {"parts": [{"text": SYSTEM}]},
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {
-            "thinkingConfig": {"thinkingLevel": "high"},
+            "thinkingConfig": {"thinkingLevel": "medium", "includeThoughts": True},
             "responseFormat": {"text": {"mimeType": "APPLICATION_JSON", "schema": schema([m["name"] for m in data["measures"]])}},
         },
     }
-    request = urllib.request.Request(f"{API}/v1beta/models/{MODEL}:generateContent", json.dumps(body).encode(),
+    # The reply is streamed, because a connection that stays silent while Gemini thinks can be dropped
+    request = urllib.request.Request(f"{API}/v1beta/models/{MODEL}:streamGenerateContent?alt=sse", json.dumps(body).encode(),
                                      {"Content-Type": "application/json", "x-goog-api-key": key()})
+    print(f"Asking {MODEL}. This can take a few minutes.")
+    start, text, finish, used = time.monotonic(), "", None, {}
     try:
-        with urllib.request.urlopen(request, timeout=900) as reply:
-            answer = json.load(reply)
+        with urllib.request.urlopen(request, timeout=300) as stream:
+            for line in stream:
+                if not line.startswith(b"data:"):
+                    continue
+                part = json.loads(line[5:])
+                if "error" in part:
+                    sys.exit(f"Gemini stopped with an error, so nothing was changed. {part['error'].get('message')}")
+                used = part.get("usageMetadata", used)
+                finish = part.get("promptFeedback", {}).get("blockReason", finish)
+                for reply in part.get("candidates", [])[:1]:
+                    finish = reply.get("finishReason", finish)
+                    for piece in reply.get("content", {}).get("parts", []):
+                        if piece.get("thought"):
+                            print(f"  {time.monotonic() - start:.0f}s: still thinking")
+                        else:
+                            text += piece.get("text", "")
     except urllib.error.HTTPError as e:
         try:
             why = json.load(e)["error"]["message"]
@@ -239,13 +258,11 @@ def ask(data, declined, pages, missing):
             why = e.reason
         sys.exit(f"Gemini didn't answer ({e.code}), so nothing was changed. {why}")
     except OSError as e:
-        sys.exit(f"Gemini didn't answer, so nothing was changed. {e}")
-    used = answer.get("usageMetadata", {})
-    print(f"One call to {MODEL}: {used.get('promptTokenCount', '?')} tokens in, {used.get('candidatesTokenCount', '?')} out.")
-    reply = (answer.get("candidates") or [{}])[0]
-    if reply.get("finishReason") != "STOP":
-        sys.exit(f"Gemini stopped early ({reply.get('finishReason') or answer.get('promptFeedback')}), so nothing was changed.")
-    return json.loads("".join(p["text"] for p in reply["content"]["parts"] if "text" in p and not p.get("thought")))["findings"]
+        sys.exit(f"Gemini didn't answer after {time.monotonic() - start:.0f}s, so nothing was changed. {e}")
+    print(f"Answered in {time.monotonic() - start:.0f}s: {used.get('promptTokenCount', '?')} tokens in, {used.get('candidatesTokenCount', '?')} out.")
+    if finish != "STOP":
+        sys.exit(f"Gemini stopped early ({finish}), so nothing was changed.")
+    return json.loads(text)["findings"]
 
 
 def plain_url(url):
@@ -320,6 +337,7 @@ def review(data, findings, pages):
 
 
 def main():
+    sys.stdout.reconfigure(line_buffering=True)  # so the log on GitHub shows each step as it happens
     summary, declined = Path(sys.argv[1]), Path(sys.argv[2]) if len(sys.argv) > 2 else None
     data = json.loads(DATA.read_text())
     pages, missing = gather(data)
