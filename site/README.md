@@ -26,13 +26,28 @@ The names at the bottom of the page come from `js/donors.js`. The amounts are in
 | `data/congress.json` | Members of the US Congress and their contact pages |
 | `data/officials.json` | Heads of state and government, from Wikidata, and finance ministers, by hand |
 | `data/population.json` | Populations, used for the signature targets |
-| `data/trade.json` | The tariffs, bans and embargoes under "Specific examples", by hand |
+| `data/trade.json` | The tariffs, bans and embargoes under "Specific examples"; see the daily news check |
 
 The script replaces a head of state or government only when Wikidata shows someone who recently took office. It prints `check by hand` for anything it isn't sure about, and those lines appear in the publish log. Finance ministers have no reliable open source, so check them by hand every couple of months.
 
-The script doesn't touch `data/trade.json`. Trade rules can change within days, so check each measure against its sources every couple of weeks, then set `checked` to that day, which the page shows. The interest figures there are each nation's [holdings of US debt](https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.html) times the average rate on Treasury debt.
+The script doesn't touch `data/trade.json`. The daily news check does, and is described below. The interest figures in it are each nation's [holdings of US debt](https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.html) times the average rate on Treasury debt.
 
 Country debt is in `js/countries.js` and the world total is in `index.html` and `js/main.js`; update those by hand. Points are in `js/config.js` and `backend/Code.gs`, which must match, and so must the level rules.
+
+## The daily news check
+
+Every day, `.github/workflows/trade-news.yml` runs `scripts/check_trade.py`. Claude opens each example's sources, searches the news, and decides whether the example is still true. If one isn't, the workflow opens a pull request with the new text, the reason and a quote from the source. Merging it publishes the change. Closing it turns the change down, and it isn't suggested again for 60 days unless something new happens.
+
+A change is thrown out if its quote isn't on the page it cites, or if it lists a source Claude didn't open. That catches invented facts, but not a misleading page, so read the quote before you merge.
+
+To turn it on:
+
+1. Create a key at [platform.claude.com](https://platform.claude.com/settings/keys), and add a payment method and a monthly spend limit there. This is billed separately from a Claude subscription.
+2. In the repository, open Settings > Secrets and variables > Actions, choose New repository secret, name it `ANTHROPIC_API_KEY` and paste the key.
+3. In Settings > Actions > General, under Workflow permissions, tick "Allow GitHub Actions to create and approve pull requests".
+4. Under Actions > Check trade news, choose Run workflow to try it. The log shows what the run cost.
+
+Until the key is added, the workflow does nothing. To stop it, disable it on that same page.
 
 ## Art and motion
 
