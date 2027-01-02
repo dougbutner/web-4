@@ -5,9 +5,8 @@
 .orb{position:relative}.orb canvas{position:relative;display:block;width:100%;aspect-ratio:1}
 .hero,.nations,.stage,.why,.scenes,.scene,.fun,.reset,.wings,.paths,.progress,.petition,.letter,.refer,.ties,.games,.questions,.last,.plan,footer{position:relative;isolation:isolate}
 .stage,.reset,.progress{overflow:clip}.growth .stage{position:sticky}
-/* Douglas's fractals, laid over every solid colour at 20% */
+/* Douglas's fractals at 20%, on a few colourful sections only, and never on two sections in a row */
 .tex{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover;opacity:.2;pointer-events:none}
-.why>.tex,.questions>.tex{left:50%;width:100vw;translate:-50%}
 
 @media(max-width:760px){.hero .orb{position:relative}}
 .hero .orb img{inset:7%;width:86%;height:86%;opacity:.13}
