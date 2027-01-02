@@ -17,7 +17,7 @@
 #wings rect{transform:rotate(var(--a))}
 .big .num{letter-spacing:-.01em}
 
-/* Fun becomes Financial, Unifying, Network: held in place while it changes. js/fun.js does the drawing */
+/* Fun becomes Financial, Unity, Network: held in place while it changes. js/fun.js does the drawing */
 .fun-pin{height:240vh}.fun-stage{position:sticky;top:0;min-height:100svh;display:flex;align-items:center;padding-block:88px 32px}
 #fun-h{line-height:0}#fun-h svg{display:block;width:100%;height:40vh;overflow:visible}#fun-h .cap{fill:var(--ink);transform-box:fill-box;transform-origin:50% 100%}#fun-h g g{fill:var(--cobalt)}
 @media(prefers-reduced-motion:reduce){.fun-pin{height:auto}.fun-stage{position:static;min-height:0;padding-block:clamp(56px,10vh,110px) clamp(48px,9vh,96px)}}
