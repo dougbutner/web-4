@@ -14,7 +14,7 @@ You need the Sheet with its five tabs (Overview, Signatures, Letters, Plan email
 
 "Anyone" means anyone can use the website's sign-up. It doesn't share the Sheet.
 
-**Google sign-in (recommended).** In [Google Cloud](https://console.cloud.google.com/auth/clients), create a project, fill in the app name and support email, and under **Audience** choose External and publish the app. Then create a client of type **Web application** with `https://dougbutner.github.io` as an authorized JavaScript origin. Paste the client ID into the Settings tab.
+**Google sign-in (recommended).** In [Google Cloud](https://console.cloud.google.com/auth/clients), create a project, fill in the app name and support email, and under **Audience** choose External and publish the app. Then create a client of type **Web application** with `https://jubilee.tetra.earth` and `https://dougbutner.github.io` as authorized JavaScript origins. Paste the client ID into the Settings tab.
 
 **Email codes.** Tick the box in the Settings tab. Codes are sent from the Google account that owns the script, so people see that address, and a gmail.com account can send about 100 a day.
 

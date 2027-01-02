@@ -4,6 +4,8 @@ A static page with no build step. To run it: `python3 -m http.server -d site`, t
 
 **Publish:** in the repository's Settings, under Pages, set Source to "GitHub Actions". Each push to `master` that changes the site publishes it. It also republishes daily with fresh data.
 
+**Cloudflare:** the same workflow publishes to https://jubilee.tetra.earth, using `wrangler.jsonc`. It needs two repository secrets under Settings > Secrets and variables > Actions: `CLOUDFLARE_ACCOUNT_ID`, and `CLOUDFLARE_API_TOKEN` made from the "Edit Cloudflare Workers" template. Without them it skips Cloudflare and leaves a warning on the run. A workflow's own commits don't start this one, so any workflow that commits to `site/` should finish with `gh workflow run pages.yml --ref master`.
+
 ## The petition
 
 If `backendUrl` in `js/config.js` is empty, the page runs in preview mode, says so, and sends nothing. Signatures are saved in a private Google Sheet. [`backend/README.md`](../backend/README.md) has the setup steps, and how to check officials and remove signatures.
