@@ -2,42 +2,76 @@
 
     python scripts/check_trade.py SUMMARY.md [DECLINED.md]
 
-Needs `pip install anthropic` and ANTHROPIC_API_KEY. Claude searches the news and reads the sources. If an example
-is out of date, this rewrites it in trade.json and explains why in SUMMARY.md. If nothing changed, it writes neither.
+Needs GEMINI_API_KEY in the environment or in .env, and nothing installed. This reads each example's sources and the
+latest trade news, then makes one call to Google's Gemini on its free tier. If an example is out of date, it's
+rewritten in trade.json and SUMMARY.md explains why. If nothing changed, neither is written.
 DECLINED.md can hold earlier suggestions that were turned down, so they aren't made again.
 
-A change is used only if it quotes a page that Claude opened in this run and the quote really is on that page.
+A change is used only if it quotes a page that was read in this run and the quote really is on that page.
 """
 import json
+import os
 import re
 import sys
-from datetime import datetime, timezone
+import urllib.error
+import urllib.request
+import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from html.parser import HTMLParser
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parent.parent / "site" / "data" / "trade.json"
-MODEL = "claude-opus-5-6"
-PRICE = {"input": 4, "cache_write": 5, "cache_read": 0.20, "output": 20}  # dollars per million tokens
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "site" / "data" / "trade.json"
+# Free of charge: https://ai.google.dev/gemini-api/docs/pricing. Never use gemini-4-neon, -carbon or -argon, which are paid.
+MODEL = "gemini-4-hydrogen"
+API = os.environ.get("GEMINI_API_BASE", "https://generativelanguage.googleapis.com")  # changed only in tests
 LIMITS = {"big": 8, "name": 60, "now": 330, "title": 60, "plan": 480, "guard": 220}  # characters that fit the page
 FEWEST = 4  # never cut the list below this many examples
+
+FEEDS = [
+    "https://www.theguardian.com/business/internationaltrade/rss",
+    "https://www.theguardian.com/us-news/trump-tariffs/rss",
+    "https://www.theguardian.com/world/rss",
+    "https://feeds.bbci.co.uk/news/business/rss.xml",
+    "https://feeds.bbci.co.uk/news/world/rss.xml",
+    "https://www.aljazeera.com/xml/rss/all.xml",
+    "https://www.cbc.ca/webfeed/rss/rss-business",
+    "https://rss.dw.com/rdf/rss-en-bus",
+    "https://www.dawn.com/feeds/business",
+    "https://www.theguardian.com/world/pakistan/rss",
+    "https://www.theguardian.com/world/cuba/rss",
+    "https://www.japantimes.co.jp/feed/",
+    "https://www.wto.org/library/rss/latest_news_e.xml",
+    "https://policy.trade.ec.europa.eu/node/2/rss_en",
+    "https://ustr.gov/rss.xml",
+]
+TOPIC = re.compile(r"tariff|\bdut(y|ies)\b|embargo|sanction|\btrade\b|\bexports?\b|\bimports?\b|quota|customs|blockade|\bbans?\b", re.I)
+RECENT = timedelta(days=14)
+PER_EXAMPLE, GENERAL = 4, 6  # articles read for each example, and about trade barriers in general
+PAGE = 7000  # characters kept from each page, so a run stays well inside the free limits
 
 SYSTEM = """You keep a short list of real trade barriers accurate for the Global Debt Reset website. The site proposes \
 that nations stop charging each other compounding interest, and settle what was given up through money, attention, \
 trade or shared markets. Each example shows a barrier in force now, and how the plan could waive it or count it \
 against the interest.
 
-For every example, find out whether what it says is still true today. Open its sources and search recent news. Then \
-report one finding per example:
-- unchanged: still accurate. Most days this is the answer for all of them. New commentary, talks, threats, proposals \
-or lawsuits don't count as a change until a rule actually changes. Never reword an accurate example.
+You're given the text of each example's sources as they read today, and recent news articles. Using only those pages, \
+decide whether each example is still true. Report one finding per example:
+- unchanged: nothing in the pages shows that it's out of date. Most days this is the answer for all of them. New \
+commentary, talks, threats, proposals or lawsuits don't count as a change until a rule actually changes. Never reword \
+an accurate example.
 - changed: a rate, scope, date or status in it is now wrong, or the barrier has changed so much that a reader would \
 be misled. Give the whole corrected entry, and keep every sentence that is still right exactly as it is.
-- ended: the barrier is no longer in force. Give a different barrier that is in force now as its replacement, \
-or null if you can't confirm one. Prefer one between nations that owe each other debt.
-- unsure: you couldn't confirm it either way. Say what you found.
+- ended: the barrier is no longer in force. Give a different barrier that the pages show is in force now as its \
+replacement, or null if they don't show one. Prefer one between nations that owe each other debt.
+- unsure: the pages suggest it may be out of date but don't settle it. Say what they say.
 
-For changed and ended, give evidence: the address of a page you opened with web_fetch, and a sentence copied from it \
-word for word. Search results alone aren't evidence. Prefer governments and major news agencies, and two sources \
-over one. An entry may only list sources you opened today or that it already had.
+For changed and ended, give evidence: the address of a page you were given, and a sentence copied from it word for \
+word. Don't use facts you remember from elsewhere, because they may be old. Prefer governments and major news \
+agencies, and two sources over one. An entry may only list pages you were given today and sources it \
+already had. For `unchanged` and `unsure`, leave evidence empty and entry null.
 
 Write entries like the existing ones: plain American English, short sentences, curly apostrophes, full dates, and no \
 blame for either side. `big` is a rate, a year or one word, at most 8 characters. `now` holds only sourced facts. \
@@ -64,46 +98,154 @@ def schema(names):
         entry={"anyOf": [entry, {"type": "null"}]})})
 
 
-def ask(data, declined):
-    """Returns Claude's findings and the text of every page it opened."""
-    import anthropic
-    client = anthropic.Anthropic()
-    prompt = f"Today is {datetime.now(timezone.utc):%B %d, %Y}. These are the examples on the site:\n\n{json.dumps(data, ensure_ascii=False, indent=1)}"
+def key():
+    """The Gemini key, from the environment or .env. Never print it."""
+    found = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not found and (ROOT / ".env").exists():
+        for line in (ROOT / ".env").read_text().splitlines():
+            name, _, value = line.strip().removeprefix("export ").partition("=")
+            if name.strip() == "GEMINI_API_KEY":
+                found = value.strip().strip("'\"")
+    return found or sys.exit("GEMINI_API_KEY isn't set in the environment or in .env.")
+
+
+def fetch(url):
+    """The address's contents, or None if it can't be opened."""
+    try:
+        request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; trade-news-check/1.0)"})
+        with urllib.request.urlopen(request, timeout=25) as reply:
+            return reply.read(3_000_000)
+    except (OSError, ValueError) as e:
+        print(f"Couldn't open {url} ({e})")
+
+
+class Words(HTMLParser):
+    """Collects the text of a page's headings, paragraphs, lists and tables."""
+    KEEP, SKIP = {"h1", "h2", "h3", "p", "li", "td", "th"}, {"script", "style", "nav", "header", "footer", "aside", "form"}
+
+    def __init__(self):
+        super().__init__()
+        self.keep, self.skip, self.text = 0, 0, []
+
+    def handle_starttag(self, tag, attrs):
+        self.skip += tag in self.SKIP
+        if tag in self.KEEP:
+            self.keep = True
+            self.text.append("\n")
+
+    def handle_endtag(self, tag):
+        self.skip = max(0, self.skip - (tag in self.SKIP))
+        if tag in self.KEEP:
+            self.keep = False
+
+    def handle_data(self, data):
+        if self.keep and not self.skip:
+            self.text.append(data)
+
+
+def read(url):
+    """The first part of a page's text, or None if it has too little to be an article."""
+    page = fetch(url)
+    if page is None:
+        return None
+    words = Words()
+    words.feed(page.decode("utf-8", "replace"))
+    lines = [" ".join(line.split()) for line in "".join(words.text).split("\n")]
+    text = "\n".join(line for line in lines if line)[:PAGE]
+    return text if len(text) > 400 else None
+
+
+def headlines():
+    """Recent items about trade from the news feeds, newest first."""
+    with ThreadPoolExecutor(8) as pool:
+        feeds = list(pool.map(fetch, FEEDS))
+    items, now = {}, datetime.now(timezone.utc)
+    for feed in feeds:
+        try:
+            tree = ET.fromstring(feed or b"<none/>")
+        except ET.ParseError:
+            continue
+        for item in (e for e in tree.iter() if e.tag.endswith("item")):
+            part = {e.tag.split("}")[-1]: "".join(e.itertext()).strip() for e in item}
+            try:
+                when = parsedate_to_datetime(part["pubDate"]) if "pubDate" in part else datetime.fromisoformat(part["date"])
+                when = when if when.tzinfo else when.replace(tzinfo=timezone.utc)
+            except (KeyError, ValueError):
+                continue
+            url, title = part.get("link", "").split("?")[0], part.get("title", "")
+            about = f"{title} {re.sub('<[^>]+>', ' ', part.get('description', ''))[:600]}"
+            if url.startswith("https://") and now - when < RECENT and TOPIC.search(about):
+                items.setdefault(plain_url(url), {"url": plain_url(url), "title": title, "about": about, "when": when})
+    return sorted(items.values(), key=lambda i: i["when"], reverse=True)
+
+
+def places(name):
+    """Patterns for the places in an example's name, so that "China" also finds "Chinese"."""
+    return [r"\b(Europ|EU\b)" if w.startswith("Europ") else r"\b" + w[:max(4, len(w) - 1)] for w in re.findall(r"[A-Z][a-z]{3,}", name)]
+
+
+def choose(data, items):
+    """The articles to read: the best few for each example, then the newest about any trade barrier."""
+    chosen = {}
+    for m in data["measures"]:
+        def score(i):
+            return sum(2 * bool(re.search(p, i["title"])) + bool(re.search(p, i["about"])) for p in places(m["name"]))
+        best = sorted((i for i in items if score(i)), key=lambda i: score(i) + bool(TOPIC.search(i["title"])), reverse=True)
+        chosen |= {i["url"]: i for i in best[:PER_EXAMPLE]}
+    rest = [i for i in items if i["url"] not in chosen and re.search("tariff|embargo|import ban|export control", i["title"], re.I)]
+    return list((chosen | {i["url"]: i for i in rest[:GENERAL]}).values())
+
+
+def gather(data):
+    """Reads the examples' sources and the news. Returns {address: text}, and the sources that couldn't be read."""
+    sources = list(dict.fromkeys(plain_url(url) for m in data["measures"] for _, url in m["sources"]))
+    news = [i["url"] for i in choose(data, headlines()) if i["url"] not in sources]
+    with ThreadPoolExecutor(8) as pool:
+        texts = dict(zip(sources + news, pool.map(read, sources + news)))
+    pages = {url: text for url, text in texts.items() if text}
+    print(f"Read {sum(u in pages for u in sources)} of {len(sources)} sources and {sum(u in pages for u in news)} of {len(news)} news articles.")
+    if not any(u in pages for u in news):
+        sys.exit("No news article could be read, so nothing was checked.")
+    return pages, [u for u in sources if u not in pages]
+
+
+def ask(data, declined, pages, missing):
+    """Makes the one Gemini call, and returns its findings."""
+    prompt = (f"Today is {datetime.now(timezone.utc):%B %d, %Y}. These are the examples on the site:\n\n"
+              + json.dumps(data, ensure_ascii=False, indent=1) + "\n\nThese are the pages:\n\n"
+              + "\n\n".join(f'<page url="{url}">\n{text}\n</page>' for url, text in pages.items()))
+    if missing:
+        prompt += "\n\nThese sources couldn't be opened today, which doesn't mean anything has changed:\n" + "\n".join(missing)
     if declined:
         prompt += ("\n\nThe site's owner turned down the suggestions below. Don't make them again unless something "
                    f"has changed since.\n\n<declined>\n{declined}\n</declined>")
-    messages, pages, cost = [{"role": "user", "content": prompt}], {}, 0
-    for _ in range(6):  # a long search can pause, and is then sent back to carry on
-        with client.beta.messages.stream(
-            model=MODEL, max_tokens=64000, system=SYSTEM, messages=messages,
-            cache_control={"type": "ephemeral"},
-            output_config={"effort": "medium", "format": {"type": "json_schema", "schema": schema([m["name"] for m in data["measures"]])}},
-            tools=[{"type": "web_search_20260318", "name": "web_search", "max_uses": 10, "allowed_callers": ["direct"]},
-                   {"type": "web_fetch_20260318", "name": "web_fetch", "max_uses": 14, "allowed_callers": ["direct"],
-                    "max_content_tokens": 6000, "use_cache": False}],
-            betas=["server-side-fallback-2026-07-01"], fallbacks="default",
-        ) as stream:
-            reply = stream.get_final_message()
-        cost += spent(reply.usage)
-        for block in reply.content:
-            if block.type == "web_fetch_tool_result" and block.content.type == "web_fetch_result":
-                source = block.content.content.source
-                if source.type == "text":
-                    pages[plain_url(block.content.url)] = source.data
-        if reply.stop_reason != "pause_turn":
-            break
-        messages.append({"role": "assistant", "content": reply.content})
-    print(f"Opened {len(pages)} pages. This run cost about ${cost:.2f}.")
-    if reply.stop_reason != "end_turn":
-        sys.exit(f"Claude stopped early ({reply.stop_reason}), so nothing was changed.")
-    return json.loads([b.text for b in reply.content if b.type == "text"][-1])["findings"], pages
-
-
-def spent(usage):
-    tokens = {"input": usage.input_tokens, "cache_write": usage.cache_creation_input_tokens or 0,
-              "cache_read": usage.cache_read_input_tokens or 0, "output": usage.output_tokens}
-    searches = usage.server_tool_use.web_search_requests if usage.server_tool_use else 0
-    return sum(PRICE[k] * n for k, n in tokens.items()) / 1e6 + searches / 100
+    body = {
+        "systemInstruction": {"parts": [{"text": SYSTEM}]},
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "thinkingConfig": {"thinkingLevel": "high"},
+            "responseFormat": {"text": {"mimeType": "APPLICATION_JSON", "schema": schema([m["name"] for m in data["measures"]])}},
+        },
+    }
+    request = urllib.request.Request(f"{API}/v1beta/models/{MODEL}:generateContent", json.dumps(body).encode(),
+                                     {"Content-Type": "application/json", "x-goog-api-key": key()})
+    try:
+        with urllib.request.urlopen(request, timeout=900) as reply:
+            answer = json.load(reply)
+    except urllib.error.HTTPError as e:
+        try:
+            why = json.load(e)["error"]["message"]
+        except (ValueError, KeyError, TypeError):
+            why = e.reason
+        sys.exit(f"Gemini didn't answer ({e.code}), so nothing was changed. {why}")
+    except OSError as e:
+        sys.exit(f"Gemini didn't answer, so nothing was changed. {e}")
+    used = answer.get("usageMetadata", {})
+    print(f"One call to {MODEL}: {used.get('promptTokenCount', '?')} tokens in, {used.get('candidatesTokenCount', '?')} out.")
+    reply = (answer.get("candidates") or [{}])[0]
+    if reply.get("finishReason") != "STOP":
+        sys.exit(f"Gemini stopped early ({reply.get('finishReason') or answer.get('promptFeedback')}), so nothing was changed.")
+    return json.loads("".join(p["text"] for p in reply["content"]["parts"] if "text" in p and not p.get("thought")))["findings"]
 
 
 def plain_url(url):
@@ -121,7 +263,7 @@ def problem(finding, old, pages):
     for e in finding["evidence"]:
         page, quote = pages.get(plain_url(e["url"])), plain(e["quote"])
         if page is None:
-            return f"it cites a page it didn't open: {e['url']}"
+            return f"it cites a page that wasn’t read: {e['url']}"
         if len(quote) < 25 or quote not in plain(page):
             return f"its quote isn't on the page it cites: {e['url']}"
     new = finding["entry"]
@@ -135,7 +277,7 @@ def problem(finding, old, pages):
         return "it lists no sources"
     for s in new["sources"]:
         if not s["url"].startswith("https://") or not s["name"].strip() or plain_url(s["url"]) not in known | set(pages):
-            return f"it lists a source it didn't open: {s['url']}"
+            return f"it lists a source that wasn’t read: {s['url']}"
     return None
 
 
@@ -162,7 +304,7 @@ def review(data, findings, pages):
         if not why and f["entry"] and f["entry"]["name"] in [m["name"] for m in data["measures"] if m is not old] + [m["name"] for m in measures]:
             why = "the list already has an example with that name"
         if why:
-            left.append(f"**{old['name']}:** Claude suggested a change that wasn’t used, because {why}. Its reason: {f['reason']}")
+            left.append(f"**{old['name']}:** Gemini suggested a change that wasn’t used, because {why}. Its reason: {f['reason']}")
             measures.append(old)
             continue
         new = f["entry"] and {**f["entry"], "sources": [[s["name"], s["url"]] for s in f["entry"]["sources"]]}
@@ -180,7 +322,8 @@ def review(data, findings, pages):
 def main():
     summary, declined = Path(sys.argv[1]), Path(sys.argv[2]) if len(sys.argv) > 2 else None
     data = json.loads(DATA.read_text())
-    findings, pages = ask(data, declined.read_text().strip() if declined and declined.exists() else "")
+    pages, missing = gather(data)
+    findings = ask(data, declined.read_text().strip() if declined and declined.exists() else "", pages, missing)
     measures, used, left = review(data, findings, pages)
     for note in used + left:
         print("-", note)
